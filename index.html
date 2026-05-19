@@ -2,144 +2,142 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>지도 기능 의사결정 보고서 v6 · 테마별 + 페르소나 임팩트</title>
+<title>지도 기능 의사결정 보고서 v7 · Firebase 공유 저장</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap');
 :root{
-  --ink-0:#000000;
-  --ink-1:#1A1A1A;
-  --ink-2:#3D3D3D;
-  --ink-3:#6B6B6B;
-  --ink-4:#999999;
-  --ink-5:#C8C8C8;
-  --ink-6:#E0E0E0;
-  --ink-7:#EEEEEE;
-  --ink-8:#F5F5F5;
-  --ink-9:#FAFAFA;
-  --bg:#FFFFFF;
-  --sans:'Pretendard Variable','Pretendard',sans-serif;
-  --mono:'JetBrains Mono',Menlo,monospace;
+  --ink-0:#000000;--ink-1:#1A1A1A;--ink-2:#3D3D3D;--ink-3:#6B6B6B;--ink-4:#999999;--ink-5:#C8C8C8;--ink-6:#E0E0E0;--ink-7:#EEEEEE;--ink-8:#F5F5F5;--ink-9:#FAFAFA;--bg:#FFFFFF;
+  --sans:'Pretendard Variable','Pretendard',sans-serif;--mono:'JetBrains Mono',Menlo,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{font-size:16px;}
-html,body{background:var(--bg); font-family:var(--sans); color:var(--ink-1); letter-spacing:-0.015em; -webkit-font-smoothing:antialiased;}
-.doc{max-width:1100px; margin:0 auto; padding:48px 32px 100px;}
+html,body{background:var(--bg);font-family:var(--sans);color:var(--ink-1);letter-spacing:-0.015em;-webkit-font-smoothing:antialiased;}
+.doc{max-width:1100px;margin:0 auto;padding:48px 32px 100px;}
+
+/* SYNC INDICATOR — top right */
+.sync-pill{position:fixed;top:14px;right:14px;z-index:100;padding:6px 12px;border:1px solid var(--ink-6);background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);font:700 11px var(--mono);letter-spacing:0.08em;color:var(--ink-3);display:inline-flex;align-items:center;gap:8px;}
+.sync-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-5);}
+.sync-pill.connected{border-color:var(--ink-0);color:var(--ink-0);}
+.sync-pill.connected::before{background:var(--ink-0);animation:pulse 2.5s infinite;}
+.sync-pill.error{border-color:#A8201F;color:#A8201F;}
+.sync-pill.error::before{background:#A8201F;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
 
 /* COVER */
-.cover{padding:0 0 40px; border-bottom:1px solid var(--ink-7); margin-bottom:40px;}
-.cover-tag{font:700 11px var(--mono); letter-spacing:0.18em; color:var(--ink-4); text-transform:uppercase;}
-.cover h1{font-weight:800; font-size:42px; letter-spacing:-0.045em; line-height:1.15; margin-top:14px; color:var(--ink-0); max-width:880px;}
-.cover h1 em{font-style:normal; border-bottom:3px solid var(--ink-0);}
-.cover-lead{margin-top:20px; font-size:16px; line-height:1.75; color:var(--ink-2); max-width:760px;}
-.cover-lead b{color:var(--ink-0); font-weight:700;}
-.cover-meta{display:flex; flex-wrap:wrap; gap:18px; margin-top:24px; font:700 12px var(--mono); letter-spacing:0.08em; color:var(--ink-3);}
-.cover-meta span{display:inline-flex; align-items:center; gap:6px;}
-.cover-meta span::before{content:""; display:inline-block; width:4px; height:4px; background:var(--ink-3); border-radius:50%;}
+.cover{padding:0 0 40px;border-bottom:1px solid var(--ink-7);margin-bottom:40px;}
+.cover-tag{font:700 11px var(--mono);letter-spacing:0.18em;color:var(--ink-4);text-transform:uppercase;}
+.cover h1{font-weight:800;font-size:42px;letter-spacing:-0.045em;line-height:1.15;margin-top:14px;color:var(--ink-0);max-width:880px;}
+.cover h1 em{font-style:normal;border-bottom:3px solid var(--ink-0);}
+.cover-lead{margin-top:20px;font-size:16px;line-height:1.75;color:var(--ink-2);max-width:760px;}
+.cover-lead b{color:var(--ink-0);font-weight:700;}
+.cover-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font:700 12px var(--mono);letter-spacing:0.08em;color:var(--ink-3);}
+.cover-meta span{display:inline-flex;align-items:center;gap:6px;}
+.cover-meta span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--ink-3);border-radius:50%;}
 .cover-meta span:first-child::before{display:none;}
 
 /* PERSONA SUMMARY */
-.psum{margin-bottom:48px; padding:32px; border:1px solid var(--ink-7); background:var(--ink-9);}
-.psum-h{font:800 18px var(--sans); letter-spacing:-0.035em; margin-bottom:8px; color:var(--ink-0);}
-.psum-d{font-size:14px; color:var(--ink-3); margin-bottom:20px;}
-.psum-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-@media (max-width:880px){ .psum-grid{grid-template-columns:1fr; gap:18px;} }
-.psum-col{}
-.psum-col-l{font:700 11px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase;}
-.psum-col-n{font:800 18px var(--sans); margin-top:4px; color:var(--ink-0);}
-.psum-col-meta{font-size:12.5px; color:var(--ink-3); margin-top:2px;}
-.psum-col ul{margin-top:14px; list-style:none; padding:0; font-size:13.5px; color:var(--ink-2); line-height:1.75;}
+.psum{margin-bottom:48px;padding:32px;border:1px solid var(--ink-7);background:var(--ink-9);}
+.psum-h{font:800 18px var(--sans);letter-spacing:-0.035em;margin-bottom:8px;color:var(--ink-0);}
+.psum-d{font-size:14px;color:var(--ink-3);margin-bottom:20px;}
+.psum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media (max-width:880px){.psum-grid{grid-template-columns:1fr;gap:18px;}}
+.psum-col-l{font:700 11px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;}
+.psum-col-n{font:800 18px var(--sans);margin-top:4px;color:var(--ink-0);}
+.psum-col-meta{font-size:12.5px;color:var(--ink-3);margin-top:2px;}
+.psum-col ul{margin-top:14px;list-style:none;padding:0;font-size:13.5px;color:var(--ink-2);line-height:1.75;}
 .psum-col li{padding:3px 0;}
-.psum-col li b{color:var(--ink-0); font-weight:700;}
+.psum-col li b{color:var(--ink-0);font-weight:700;}
 
-/* SUMMARY CARDS */
-.summary{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--ink-7); margin-bottom:24px;}
-.s-card{padding:20px 22px; border-right:1px solid var(--ink-7);}
+/* SUMMARY */
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink-7);margin-bottom:24px;}
+.s-card{padding:20px 22px;border-right:1px solid var(--ink-7);}
 .s-card:last-child{border-right:none;}
-.s-card-l{font:700 11px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase;}
-.s-card-v{font:800 34px var(--sans); letter-spacing:-0.045em; margin-top:6px; color:var(--ink-0);}
+.s-card-l{font:700 11px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;}
+.s-card-v{font:800 34px var(--sans);letter-spacing:-0.045em;margin-top:6px;color:var(--ink-0);}
 
 /* TOOLBAR */
-.bar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.96); backdrop-filter:blur(20px);
-  padding:14px 0; margin:0 0 24px; border-bottom:1px solid var(--ink-7);
-  display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
-.bar-l{font:700 11px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase; margin-right:4px;}
-.bar input[type="text"], .bar select{
-  padding:8px 14px; border:1px solid var(--ink-6); border-radius:0;
-  font:600 13px var(--sans); background:var(--bg); color:var(--ink-1);
-}
-.bar input[type="text"]:focus, .bar select:focus{outline:none; border-color:var(--ink-0);}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);padding:14px 0;margin:0 0 24px;border-bottom:1px solid var(--ink-7);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.bar-l{font:700 11px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;margin-right:4px;}
+.bar input[type="text"],.bar select{padding:8px 14px;border:1px solid var(--ink-6);border-radius:0;font:600 13px var(--sans);background:var(--bg);color:var(--ink-1);}
+.bar input[type="text"]:focus,.bar select:focus{outline:none;border-color:var(--ink-0);}
 .bar input[type="text"]{width:200px;}
-.bar button{padding:7px 14px; border:1px solid var(--ink-6); background:var(--bg);
-  font:700 12.5px var(--sans); cursor:pointer; color:var(--ink-2);}
-.bar button:hover{border-color:var(--ink-1); color:var(--ink-0);}
-.bar button.on{background:var(--ink-0); color:var(--bg); border-color:var(--ink-0);}
+.bar button{padding:7px 14px;border:1px solid var(--ink-6);background:var(--bg);font:700 12.5px var(--sans);cursor:pointer;color:var(--ink-2);}
+.bar button:hover{border-color:var(--ink-1);color:var(--ink-0);}
+.bar button.on{background:var(--ink-0);color:var(--bg);border-color:var(--ink-0);}
 
-/* THEME SECTION */
+/* THEME */
 section.theme{margin-top:40px;}
-section.theme h2{font-weight:800; font-size:22px; letter-spacing:-0.04em; color:var(--ink-0); display:flex; align-items:baseline; gap:14px; padding-bottom:10px; border-bottom:2px solid var(--ink-0); margin-bottom:0;}
-section.theme h2 .lbl{font:700 11px var(--mono); letter-spacing:0.16em; color:var(--ink-3);}
-section.theme h2 .cnt{font:600 13px var(--mono); color:var(--ink-4); letter-spacing:0.06em; margin-left:auto;}
-section.theme .theme-d{font-size:14px; color:var(--ink-3); margin:12px 0 8px; line-height:1.6;}
+section.theme h2{font-weight:800;font-size:22px;letter-spacing:-0.04em;color:var(--ink-0);display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--ink-0);margin-bottom:0;}
+section.theme h2 .lbl{font:700 11px var(--mono);letter-spacing:0.16em;color:var(--ink-3);}
+section.theme h2 .cnt{font:600 13px var(--mono);color:var(--ink-4);letter-spacing:0.06em;margin-left:auto;}
+section.theme .theme-d{font-size:14px;color:var(--ink-3);margin:12px 0 8px;line-height:1.6;}
 
 /* ITEMS */
-.items{display:flex; flex-direction:column; gap:0;}
-.item{padding:28px 0; border-bottom:1px solid var(--ink-7); transition:opacity .2s;}
+.items{display:flex;flex-direction:column;gap:0;}
+.item{padding:28px 0;border-bottom:1px solid var(--ink-7);transition:opacity .2s;}
 .item.go{background:var(--ink-9);}
 .item.nogo{opacity:0.40;}
 .item.hold{background:var(--ink-9);}
-.item-top{display:grid; grid-template-columns:80px 1fr; gap:28px;}
-@media (max-width:780px){ .item-top{grid-template-columns:1fr; gap:14px;} }
-.item-num-col{display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
-.item-num{font:800 26px var(--mono); letter-spacing:-0.045em; color:var(--ink-0); line-height:1;}
+.item-top{display:grid;grid-template-columns:80px 1fr;gap:28px;}
+@media (max-width:780px){.item-top{grid-template-columns:1fr;gap:14px;}}
+.item-num-col{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.item-num{font:800 26px var(--mono);letter-spacing:-0.045em;color:var(--ink-0);line-height:1;}
 .item-body{min-width:0;}
-.item-t{font:800 22px var(--sans); letter-spacing:-0.04em; line-height:1.28; color:var(--ink-0);}
-.item-d{font-size:15px; color:var(--ink-2); margin-top:10px; line-height:1.75;}
-.item-d b{color:var(--ink-0); font-weight:700;}
-.item-d em{font-style:normal; background:var(--ink-7); padding:0 5px; color:var(--ink-0); font-weight:600;}
-.item-why{margin-top:16px; padding:16px 20px; border-left:3px solid var(--ink-0); background:var(--bg); border-top:1px solid var(--ink-7); border-right:1px solid var(--ink-7); border-bottom:1px solid var(--ink-7);}
-.item-why-l{font:700 11px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase; margin-bottom:6px;}
-.item-why-body{font-size:14.5px; line-height:1.80; color:var(--ink-1);}
-.item-why-body b{color:var(--ink-0); font-weight:700;}
+.item-t{font:800 22px var(--sans);letter-spacing:-0.04em;line-height:1.28;color:var(--ink-0);}
+.item-d{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.75;}
+.item-d b{color:var(--ink-0);font-weight:700;}
+.item-d em{font-style:normal;background:var(--ink-7);padding:0 5px;color:var(--ink-0);font-weight:600;}
+.item-why{margin-top:16px;padding:16px 20px;border-left:3px solid var(--ink-0);background:var(--bg);border-top:1px solid var(--ink-7);border-right:1px solid var(--ink-7);border-bottom:1px solid var(--ink-7);}
+.item-why-l{font:700 11px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;margin-bottom:6px;}
+.item-why-body{font-size:14.5px;line-height:1.80;color:var(--ink-1);}
+.item-why-body b{color:var(--ink-0);font-weight:700;}
 
-/* IMPACT TABLE per persona */
-.imp-table{margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--ink-7);}
-@media (max-width:680px){ .imp-table{grid-template-columns:1fr;} .imp-cell{border-right:none !important; border-bottom:1px solid var(--ink-7);} .imp-cell:last-child{border-bottom:none;} }
-.imp-cell{padding:14px 16px; border-right:1px solid var(--ink-7);}
+/* IMPACT */
+.imp-table{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink-7);}
+@media (max-width:680px){.imp-table{grid-template-columns:1fr;}.imp-cell{border-right:none !important;border-bottom:1px solid var(--ink-7);}.imp-cell:last-child{border-bottom:none;}}
+.imp-cell{padding:14px 16px;border-right:1px solid var(--ink-7);}
 .imp-cell:last-child{border-right:none;}
-.imp-cell-l{font:700 10.5px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase;}
-.imp-cell-p{font:700 12.5px var(--sans); color:var(--ink-2); margin-top:2px;}
-.imp-cell-v{margin-top:8px; font:800 14px var(--mono); letter-spacing:0.04em;}
+.imp-cell-l{font:700 10.5px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;}
+.imp-cell-p{font:700 12.5px var(--sans);color:var(--ink-2);margin-top:2px;}
+.imp-cell-v{margin-top:8px;font:800 14px var(--mono);letter-spacing:0.04em;}
 .imp-cell-v.HIGH{color:var(--ink-0);}
 .imp-cell-v.MID{color:var(--ink-2);}
 .imp-cell-v.LOW{color:var(--ink-4);}
 .imp-cell-v.NA{color:var(--ink-5);}
-.imp-cell-v::before{content:""; display:inline-block; width:8px; height:8px; margin-right:6px; vertical-align:1px;}
+.imp-cell-v::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px;}
 .imp-cell-v.HIGH::before{background:var(--ink-0);}
-.imp-cell-v.MID::before{background:var(--ink-3); border-radius:50%;}
-.imp-cell-v.LOW::before{border:1.5px solid var(--ink-4); background:transparent; border-radius:50%; width:6px; height:6px; vertical-align:0px;}
+.imp-cell-v.MID::before{background:var(--ink-3);border-radius:50%;}
+.imp-cell-v.LOW::before{border:1.5px solid var(--ink-4);background:transparent;border-radius:50%;width:6px;height:6px;vertical-align:0px;}
 .imp-cell-v.NA::before{display:none;}
 
 /* SOURCE */
-.item-src{margin-top:14px; padding:12px 16px; background:var(--ink-9); border:1px solid var(--ink-7);}
-.item-src-l{font:700 10.5px var(--mono); letter-spacing:0.12em; color:var(--ink-3); text-transform:uppercase; margin-bottom:4px;}
-.item-cost{display:inline-block; padding:2px 9px; border:1.5px solid var(--ink-0); font:700 11px var(--mono); letter-spacing:0.08em; color:var(--ink-0); margin-right:8px; vertical-align:middle;}
-.item-cost.paid{border-style:double; border-width:3px;}
+.item-src{margin-top:14px;padding:12px 16px;background:var(--ink-9);border:1px solid var(--ink-7);}
+.item-src-l{font:700 10.5px var(--mono);letter-spacing:0.12em;color:var(--ink-3);text-transform:uppercase;margin-bottom:4px;}
+.item-cost{display:inline-block;padding:2px 9px;border:1.5px solid var(--ink-0);font:700 11px var(--mono);letter-spacing:0.08em;color:var(--ink-0);margin-right:8px;vertical-align:middle;}
+.item-cost.paid{border-style:double;border-width:3px;}
 .item-cost.mixed{border-style:dashed;}
-.item-cost-detail{font:600 13px var(--sans); color:var(--ink-2);}
-.item-api-link{display:inline-block; font:700 13.5px var(--sans); color:var(--ink-0); border-bottom:1px solid var(--ink-0); text-decoration:none; margin-top:6px; padding-bottom:1px;}
+.item-cost-detail{font:600 13px var(--sans);color:var(--ink-2);}
+.item-api-link{display:inline-block;font:700 13.5px var(--sans);color:var(--ink-0);border-bottom:1px solid var(--ink-0);text-decoration:none;margin-top:6px;padding-bottom:1px;}
 .item-api-link:hover{background:var(--ink-7);}
-.item-api-link::after{content:" ↗"; font-size:11px;}
-.item-src-note{font-size:12.5px; color:var(--ink-3); line-height:1.55; margin-top:6px;}
+.item-api-link::after{content:" ↗";font-size:11px;}
+.item-src-note{font-size:12.5px;color:var(--ink-3);line-height:1.55;margin-top:6px;}
 
 /* DECISION */
-.dec{display:flex; gap:0; margin-top:16px; border:1px solid var(--ink-6);}
-.dec-btn{flex:1; padding:11px 0; background:var(--bg); font:700 13px var(--sans); cursor:pointer; border:none; border-right:1px solid var(--ink-6); color:var(--ink-2);}
+.dec{display:flex;gap:0;margin-top:16px;border:1px solid var(--ink-6);}
+.dec-btn{flex:1;padding:11px 0;background:var(--bg);font:700 13px var(--sans);cursor:pointer;border:none;border-right:1px solid var(--ink-6);color:var(--ink-2);}
 .dec-btn:last-child{border-right:none;}
-.dec-btn:hover{background:var(--ink-9); color:var(--ink-0);}
-.dec-btn.on{background:var(--ink-0); color:var(--bg); font-weight:800;}
+.dec-btn:hover{background:var(--ink-9);color:var(--ink-0);}
+.dec-btn.on{background:var(--ink-0);color:var(--bg);font-weight:800;}
+.dec-btn:disabled{opacity:0.4;cursor:not-allowed;}
 
-footer{margin-top:48px; padding:24px 0; text-align:center; color:var(--ink-4); font:700 11px var(--mono); letter-spacing:0.12em; border-top:1px solid var(--ink-7);}
+footer{margin-top:48px;padding:24px 0;text-align:center;color:var(--ink-4);font:700 11px var(--mono);letter-spacing:0.12em;border-top:1px solid var(--ink-7);}
+
+/* FB SETUP NOTICE */
+.fb-notice{padding:18px 22px;border:2px dashed var(--ink-0);background:var(--ink-9);margin-bottom:24px;font-size:14px;line-height:1.75;color:var(--ink-1);}
+.fb-notice b{color:var(--ink-0);}
+.fb-notice code{font:600 12.5px var(--mono);background:#fff;padding:2px 6px;border:1px solid var(--ink-6);}
+.fb-notice.hide{display:none;}
 
 @media (max-width:780px){
   html{font-size:15px;}
@@ -147,31 +145,44 @@ footer{margin-top:48px; padding:24px 0; text-align:center; color:var(--ink-4); f
   .cover h1{font-size:30px;}
   .summary{grid-template-columns:1fr 1fr;}
   .s-card:nth-child(2){border-right:none;}
-  .s-card:nth-child(1), .s-card:nth-child(2){border-bottom:1px solid var(--ink-7);}
+  .s-card:nth-child(1),.s-card:nth-child(2){border-bottom:1px solid var(--ink-7);}
   .item-t{font-size:18px;}
 }
 </style>
 </head>
 <body>
+
+<!-- SYNC indicator -->
+<div id="syncPill" class="sync-pill">연결 중…</div>
+
 <div class="doc">
 
 <!-- COVER -->
 <div class="cover">
-  <span class="cover-tag">REPORT v6 · 2026-05-19</span>
-  <h1>지도 위에 무엇을 띄울 것인가 — <em>테마별로 정리한 40개 후보</em></h1>
-  <p class="cover-lead">탐색탭(지도)에서 실제로 <b>마커·폴리곤·오버레이·인터랙션으로 표시 가능한 데이터</b>만 정리. 알림·푸시·학습 콘텐츠는 제외. 임팩트는 3 페르소나(P1 민물·P2 바다·P3 초보) 인터뷰를 기반으로 페르소나별 차등 평가.</p>
+  <span class="cover-tag">REPORT v7 · Firebase 공유 · 2026-05-19</span>
+  <h1>지도 위에 무엇을 띄울 것인가 — <em>실시간 공유 의사결정</em></h1>
+  <p class="cover-lead">탐색탭(지도)에서 실제로 <b>마커·폴리곤·오버레이·인터랙션으로 표시 가능한 데이터</b>만 정리. 임팩트는 3 페르소나(P1 민물·P2 바다·P3 초보) 인터뷰 기반. <b>GO·보류·NOGO 결정은 Firebase Firestore로 모든 방문자가 실시간 공유</b>합니다.</p>
   <div class="cover-meta">
     <span>40 후보</span>
     <span>9 테마</span>
-    <span>3 페르소나별 임팩트</span>
-    <span>API 무료/유료 가격</span>
+    <span>3 페르소나 임팩트</span>
+    <span>Firebase 실시간 동기화</span>
   </div>
 </div>
 
-<!-- PERSONA SUMMARY -->
+<!-- Firebase 셋업 안내 (config 미설정 시 노출) -->
+<div id="fbNotice" class="fb-notice">
+  <b>⚠ Firebase 설정 필요</b><br>
+  이 페이지는 <b>Firebase Firestore</b>로 결정을 실시간 공유합니다. 첫 사용 시 <code>firebaseConfig</code> 값을 채워야 합니다.
+  HTML 파일 하단 <code>const firebaseConfig = { ... }</code> 블록의 <code>REPLACE_ME</code> 자리에
+  Firebase 콘솔에서 발급받은 키를 넣어주세요. 자세한 단계는 동봉된 <b>Firebase_셋업가이드.md</b> 참고.
+  설정 완료 전까지는 로컬 저장(localStorage)으로 작동하며 다른 방문자와 결정이 공유되지 않습니다.
+</div>
+
+<!-- PERSONA -->
 <div class="psum">
   <div class="psum-h">3 페르소나 인터뷰 핵심</div>
-  <div class="psum-d">인터뷰는 "지도에서 보고 싶은 데이터 TOP 5 / 절대 빠지면 안 되는 3가지 / 안 보고 싶은 3가지" 중심으로 수행.</div>
+  <div class="psum-d">"지도에서 보고 싶은 데이터 TOP 5 / 절대 빠지면 안 되는 3가지 / 안 보고 싶은 3가지" 중심.</div>
   <div class="psum-grid">
     <div class="psum-col">
       <div class="psum-col-l">P1 · 민물 마니아</div>
@@ -231,57 +242,48 @@ footer{margin-top:48px; padding:24px 0; text-align:center; color:var(--ink-4); f
   <button id="resetBtn">초기화</button>
 </div>
 
-<!-- THEME 1 — 지도 인터랙션 -->
-<section class="theme" data-theme="UX"><h2><span class="lbl">테마 01</span>지도 인터랙션·UX<span class="cnt" id="cnt-UX"></span></h2>
-<div class="theme-d">지도 화면 위 floating 카드, 검색바, 마커 상호작용 등 사용자 인터페이스 차원의 데이터·기능.</div>
-<div class="items" data-items="UX"></div></section>
+<!-- THEMES -->
+<section class="theme" data-theme="UX"><h2><span class="lbl">테마 01</span>지도 인터랙션·UX<span class="cnt" id="cnt-UX"></span></h2><div class="theme-d">지도 화면 위 floating 카드, 검색바, 마커 상호작용 등 사용자 인터페이스 차원의 데이터·기능.</div><div class="items" data-items="UX"></div></section>
+<section class="theme" data-theme="기상"><h2><span class="lbl">테마 02</span>기상·대기<span class="cnt" id="cnt-기상"></span></h2><div class="theme-d">출조 결정에 자주 활용되는 날씨 변수. 지도 위 오버레이 또는 floating 차트로 표시.</div><div class="items" data-items="기상"></div></section>
+<section class="theme" data-theme="해양"><h2><span class="lbl">테마 03</span>해양·수환경<span class="cnt" id="cnt-해양"></span></h2><div class="theme-d">바다 어종 활성도에 영향을 주는 수환경 데이터. 조류·수온·물때·해상 위험 등.</div><div class="items" data-items="해양"></div></section>
+<section class="theme" data-theme="민물"><h2><span class="lbl">테마 04</span>민물·저수지<span class="cnt" id="cnt-민물"></span></h2><div class="theme-d">민물 페르소나 한정 핵심 데이터. 댐 방류·저수지 수위가 출조 결정 직결.</div><div class="items" data-items="민물"></div></section>
+<section class="theme" data-theme="규제"><h2><span class="lbl">테마 05</span>규제·금어기·금지구역<span class="cnt" id="cnt-규제"></span></h2><div class="theme-d">법적 보호 + 운영자 책임 방어. 폴리곤·뱃지 형태로 지도에 표시.</div><div class="items" data-items="규제"></div></section>
+<section class="theme" data-theme="환경"><h2><span class="lbl">테마 06</span>출조 환경 정보<span class="cnt" id="cnt-환경"></span></h2><div class="theme-d">출항 가능 여부·갯바위 진입·시세 등 출조 준비·실행에 영향을 주는 정보.</div><div class="items" data-items="환경"></div></section>
+<section class="theme" data-theme="편의"><h2><span class="lbl">테마 07</span>현장 편의 마커<span class="cnt" id="cnt-편의"></span></h2><div class="theme-d">출조 전·후 사용자가 필요한 24시 편의시설, 응급, 숙박·주차 마커.</div><div class="items" data-items="편의"></div></section>
+<section class="theme" data-theme="보트"><h2><span class="lbl">테마 08</span>보트·자리 메타<span class="cnt" id="cnt-보트"></span></h2><div class="theme-d">보트 마커에 부착되는 부가 정보 — 가족 친화·멀미·동승 매칭·자리 단면도·쿠폰.</div><div class="items" data-items="보트"></div></section>
+<section class="theme" data-theme="UGC"><h2><span class="lbl">테마 09</span>UGC·집단지성<span class="cnt" id="cnt-UGC"></span></h2><div class="theme-d">사용자가 남긴 데이터(조황·사진·신고)를 지도에 다시 띄우는 항목.</div><div class="items" data-items="UGC"></div></section>
 
-<!-- THEME 2 — 기상·대기 -->
-<section class="theme" data-theme="기상"><h2><span class="lbl">테마 02</span>기상·대기<span class="cnt" id="cnt-기상"></span></h2>
-<div class="theme-d">출조 결정에 가장 자주 활용되는 날씨 변수들. 지도 위 오버레이 또는 floating 차트로 표시.</div>
-<div class="items" data-items="기상"></div></section>
-
-<!-- THEME 3 — 해양·수환경 -->
-<section class="theme" data-theme="해양"><h2><span class="lbl">테마 03</span>해양·수환경<span class="cnt" id="cnt-해양"></span></h2>
-<div class="theme-d">바다 어종 활성도에 영향을 주는 수환경 데이터. 조류·수온·물때·해상 위험 등.</div>
-<div class="items" data-items="해양"></div></section>
-
-<!-- THEME 4 — 민물·저수지 -->
-<section class="theme" data-theme="민물"><h2><span class="lbl">테마 04</span>민물·저수지<span class="cnt" id="cnt-민물"></span></h2>
-<div class="theme-d">민물 페르소나 한정 핵심 데이터. 댐 방류·저수지 수위가 출조 결정 직결.</div>
-<div class="items" data-items="민물"></div></section>
-
-<!-- THEME 5 — 규제·금어기·금지구역 -->
-<section class="theme" data-theme="규제"><h2><span class="lbl">테마 05</span>규제·금어기·금지구역<span class="cnt" id="cnt-규제"></span></h2>
-<div class="theme-d">법적 보호 + 운영자 책임 방어. 폴리곤·뱃지 형태로 지도에 표시.</div>
-<div class="items" data-items="규제"></div></section>
-
-<!-- THEME 6 — 출조 환경 -->
-<section class="theme" data-theme="환경"><h2><span class="lbl">테마 06</span>출조 환경 정보<span class="cnt" id="cnt-환경"></span></h2>
-<div class="theme-d">출항 가능 여부·갯바위 진입·시세 등 출조 준비·실행에 영향을 주는 정보.</div>
-<div class="items" data-items="환경"></div></section>
-
-<!-- THEME 7 — 현장 편의 마커 -->
-<section class="theme" data-theme="편의"><h2><span class="lbl">테마 07</span>현장 편의 마커<span class="cnt" id="cnt-편의"></span></h2>
-<div class="theme-d">출조 전·후 사용자가 필요한 24시 편의시설, 응급 시설, 숙박·주차 마커.</div>
-<div class="items" data-items="편의"></div></section>
-
-<!-- THEME 8 — 보트·자리 메타 -->
-<section class="theme" data-theme="보트"><h2><span class="lbl">테마 08</span>보트·자리 메타<span class="cnt" id="cnt-보트"></span></h2>
-<div class="theme-d">보트 마커에 부착되는 부가 정보 — 가족 친화·멀미·동승 매칭·자리 단면도·쿠폰.</div>
-<div class="items" data-items="보트"></div></section>
-
-<!-- THEME 9 — UGC -->
-<section class="theme" data-theme="UGC"><h2><span class="lbl">테마 09</span>UGC·집단지성<span class="cnt" id="cnt-UGC"></span></h2>
-<div class="theme-d">사용자가 남긴 데이터(조황·사진·신고)를 지도에 다시 띄우는 항목.</div>
-<div class="items" data-items="UGC"></div></section>
-
-<footer>지도 기능 의사결정 보고서 v6 · 2026-05-19</footer>
+<footer>지도 기능 의사결정 보고서 v7 · Firebase Firestore 실시간 공유 · 2026-05-19</footer>
 </div>
 
-<script>
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<!-- DATA & APP LOGIC (Firebase Firestore + Anonymous Auth)        -->
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// ★★★ Firebase 설정 — Firebase 콘솔 → 프로젝트 설정에서 발급받은 값으로 교체 ★★★
+// 자세한 안내는 동봉된 Firebase_셋업가이드.md 참고
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const firebaseConfig = {
+  apiKey: "REPLACE_ME",
+  authDomain: "REPLACE_ME",
+  projectId: "REPLACE_ME",
+  storageBucket: "REPLACE_ME",
+  messagingSenderId: "REPLACE_ME",
+  appId: "REPLACE_ME"
+};
+
+const COLLECTION_NAME = "map-decisions";  // Firestore 컬렉션명 (보안 규칙과 일치해야 함)
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// FEATURES (40 items × 9 themes)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const FEATURES = [
-  // THEME 1 — 지도 인터랙션·UX
+  // THEME 1 — UX
   { n:'M13', t:'AI 추천 카드 — "오늘은 이 보트"', theme:'UX',
     desc:'탐색탭 들어오자마자 화면 위쪽에 <em>"오늘은 선장님호 영흥 갈치 추천"</em> 카드 1장이 떠요. 이유 3줄(수온 올라감·기압 떨어지는 중·잔여 2석)이 함께 보입니다.',
     why:'<b>낚시는 결정할 변수가 너무 많아요.</b> 풍·파·수온·조류·물때·미끼·자리·가격을 사용자가 직접 비교하기 어렵기 때문에 AI가 추려서 1장으로 보여줍니다. 초보·신규 사용자가 첫 진입에서 길을 잃지 않게 하는 진입점입니다.',
@@ -289,16 +291,16 @@ const FEATURES = [
     api:{ name:'자체 ML 룰베이스 + OpenAI LLM 보조', cost:'mixed', costLabel:'자체개발 + 일 약 $20', url:'https://platform.openai.com/docs', note:'OpenAI GPT-4o-mini 추천 (응답 비용 저렴). 룰엔진 자체 구현.' } },
   { n:'M14', t:'자연어 검색 — "갈치 야간 풍 6 이하"', theme:'UX',
     desc:'검색바에 일상 언어로 입력하면 어종·시간·풍속을 자동으로 분석해 맞는 보트만 지도에 표시. 음성 마이크도 같이.',
-    why:'<b>초보는 필터 9개를 다루기 어려워합니다.</b> 자연어 한 줄 입력은 학습 시간이 거의 없어요. 다만 "풍 6"이라는 표현 자체를 모르는 진짜 초보에게는 추천 칩(초보 추천·가까운 곳·싼 곳)이 더 유효합니다. 마니아는 검색보다 직접 마커 탭으로 진입하는 편.',
+    why:'<b>초보는 필터 9개를 다루기 어려워합니다.</b> 자연어 한 줄 입력은 학습 시간이 거의 없어요. 다만 "풍 6"이라는 표현 자체를 모르는 진짜 초보에게는 추천 칩(초보 추천·가까운 곳·싼 곳)이 더 유효합니다.',
     p1:'MID', p2:'LOW', p3:'LOW',
-    api:{ name:'자체 NLP 키워드 파서 + Web Speech API', cost:'free', costLabel:'무료 · 자체개발 + 브라우저 내장', url:'https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API', note:'Web Speech API는 모바일웹에서 무료. 키워드 파서는 룰베이스로 시작.' } },
+    api:{ name:'자체 NLP 키워드 파서 + Web Speech API', cost:'free', costLabel:'무료 · 자체개발 + 브라우저 내장', url:'https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API', note:'Web Speech API는 모바일웹에서 무료.' } },
   { n:'M15', t:'마커 길게 누르기 — 자리 단면도 미리보기', theme:'UX',
     desc:'지도 마커를 <em>0.5초 동안 누르고 있으면 작은 popup으로 자리 단면도와 최근 10회 평균 마릿수, 이번 시즌 어종 비율</em>이 떠요. 위로 끌면 풀 화면 예약 페이지로 진입. 햅틱 진동도 같이.',
     why:'마니아가 가장 중요하게 보는 정보가 자리 단면도인데, 현재는 마커→상세→자리 단면도 3단계 진입이라 너무 길어요. 길게 누르기 한 번으로 1단계. 단톡방 의사결정도 빨라집니다.',
     p1:'MID', p2:'HIGH', p3:'MID',
-    api:{ name:'자체 + 자리 데이터 DB', cost:'free', costLabel:'무료 · 자체 시스템', url:'#', note:'CSS scale + opacity + 햅틱 API. 자리 데이터는 선장 등록 + UGC 축적.' } },
+    api:{ name:'자체 + 자리 데이터 DB', cost:'free', costLabel:'무료 · 자체 시스템', url:'#', note:'CSS scale + opacity + 햅틱 API.' } },
 
-  // THEME 2 — 기상·대기
+  // THEME 2 — 기상
   { n:'M05', t:'민물 출조 — 기압 6시간 변화 추이', theme:'기상',
     desc:'<em>"지금 기압이 떨어지는 중인지"</em>를 6시간 그래프로 보여주고, 변화량("↓ 4hPa")을 마커 옆 floating으로 표시.',
     why:'민물 낚시(붕어·배스)는 풍이나 파도보다 기압이 훨씬 중요해요. 기압이 떨어지기 직전 1~2시간 동안 어종이 평소보다 잘 잡힙니다. P1 박지영은 12년 경험으로 체감, 매주 보겠다고 답.',
@@ -308,7 +310,7 @@ const FEATURES = [
     desc:'세계 4개 기상 모델을 동시에 보여주는 라인 차트. <em>안전 임계값(풍 6m/s, 파도 1.2m)</em>을 가로선으로, 모델 간 격차가 큰 시간대 표시.',
     why:'단일 모델 오차가 클 때 결항 위험을 사전 인지. P2 윤성호는 모델 간 0.5m 이상 격차면 출조 취소 근거로 사용. 마니아는 매주 보지만, 민물·초보에게는 의미 약함.',
     p1:'LOW', p2:'HIGH', p3:'LOW',
-    api:{ name:'KMA(기상청) + 보조 Stormglass·Open-Meteo', cost:'mixed', costLabel:'KMA 무료 + Stormglass $49/mo (옵션)', url:'https://apihub.kma.go.kr', note:'KMA: data.kma.go.kr 즉시 발급. Stormglass Pro 4모델 통합 fallback. Open-Meteo Marine 비상업 무료, 상용 €29~290/mo.' } },
+    api:{ name:'KMA(기상청) + 보조 Stormglass·Open-Meteo', cost:'mixed', costLabel:'KMA 무료 + Stormglass $49/mo (옵션)', url:'https://apihub.kma.go.kr', note:'KMA: data.kma.go.kr 즉시 발급. Stormglass Pro 4모델 통합 fallback.' } },
   { n:'M09', t:'대기질 PM10·PM2.5 4단계 색상', theme:'기상',
     desc:'에어코리아 데이터를 4단계(좋음·보통·나쁨·매우나쁨)로 지도에 오버레이. 천식·어린이·고령 동반 시 결정 변수.',
     why:'PM 75µg/m³ 이상 출조는 천식·심혈관 환자에게 발작 위험. 가족 출조 시 어린이 보호 차원에서 중요. P1·P3에서 가족 동반 시 의미 큼.',
@@ -320,51 +322,51 @@ const FEATURES = [
     p1:'HIGH', p2:'MID', p3:'HIGH',
     api:{ name:'KMA 낙뢰관측 API', cost:'free', costLabel:'무료 · 1만/일', url:'https://apihub.kma.go.kr', note:'KMA Hub 낙뢰 데이터. 1분 단위 갱신.' } },
 
-  // THEME 3 — 해양·수환경
+  // THEME 3 — 해양
   { n:'M07', t:'해파리·적조 발생 해역 폴리곤', theme:'해양',
     desc:'NIFS(국립수산과학원) 해파리속보·적조속보를 폴리곤으로 지도에 표시.',
     why:'해파리 쏘임은 응급실 사고 위험, 적조 해역은 어획량 90% 감소. 민물엔 영향 없음.',
     p1:'NA', p2:'HIGH', p3:'MID',
-    api:{ name:'NIFS 해파리속보·적조속보', cost:'free', costLabel:'무료 · PDF/HTML 공시', url:'https://www.nifs.go.kr', note:'NIFS는 공식 API 일부 미공개. 게시판 스크래핑 + 캐시 필요 (저작권 주의). 갱신 주 2회.' } },
-  { n:'M08', t:'조류 방향·유속 화살표 (시간 슬라이더 연동)', theme:'해양',
+    api:{ name:'NIFS 해파리속보·적조속보', cost:'free', costLabel:'무료 · PDF/HTML 공시', url:'https://www.nifs.go.kr', note:'NIFS는 공식 API 일부 미공개. 게시판 스크래핑 + 캐시.' } },
+  { n:'M08', t:'조류 방향·유속 화살표', theme:'해양',
     desc:'지도 위 <em>조류 화살표 + 노트(knot) 수치</em>로 흐름 시각화. 시간 슬라이더와 연동되어 24시간 변화 표시.',
     why:'조류 방향은 채비 흐름·어종 회유에 결정적. 조류 없는 정조 시간대는 거의 입질 없음. 갈치는 조류 1.5노트 이상이면 채비 흘려서 어획 어려움. 민물엔 영향 없음.',
     p1:'NA', p2:'HIGH', p3:'LOW',
-    api:{ name:'KHOA(국립해양조사원) 조류예보', cost:'free', costLabel:'무료 · 1만/일 (확장 신청 가능)', url:'https://www.khoa.go.kr/oceangrid/khoa/koofs.do', note:'KHOA OpenAPI 별도 가입 (공공포털 X). 조위 1시간, 조류 예측 데이터.' } },
+    api:{ name:'KHOA(국립해양조사원) 조류예보', cost:'free', costLabel:'무료 · 1만/일 (확장 신청 가능)', url:'https://www.khoa.go.kr/oceangrid/khoa/koofs.do', note:'KHOA OpenAPI 별도 가입. 조위 1시간, 조류 예측.' } },
   { n:'M12', t:'KASI 천문 — 달 위상·일출·일몰', theme:'해양',
     desc:'사리·조금 + 월령 그래프 + 정확한 일출·일몰·달뜨고짐. 지도 상단 작은 위젯 또는 보트 마커 메타.',
     why:'야간 출조는 달 위상에 따라 어획량이 크게 다름. 보름달 야간 갈치는 잘 안 잡히고 그믐이 정점. P1 민물도 달 주기는 참고, P2 바다는 물때 핵심.',
     p1:'MID', p2:'HIGH', p3:'LOW',
-    api:{ name:'KASI 천문계산 (한국천문연구원)', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.data.go.kr/data/15012688/openapi.do', note:'공공포털 AstroEventInfoService. 연 1회 갱신 (정적 데이터).' } },
+    api:{ name:'KASI 천문계산', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.data.go.kr/data/15012688/openapi.do', note:'공공포털 AstroEventInfoService. 연 1회 갱신.' } },
   { n:'M19', t:'NIFS 정선해양관측 — 저층 수온·DO·염분', theme:'해양',
     desc:'표층 외 <em>수심별 수온(10/30/50m) + 용존산소 + 염분</em>. 마니아 모드 전용 가능.',
     why:'갈치는 수온 18~22℃ 층에 군집. 표층만 보면 못 맞춤. 저층 수온은 어종 활성도 판단에 결정적. 다만 NIFS 정선 관측은 격월이라 실시간성 떨어지는 게 한계.',
     p1:'NA', p2:'HIGH', p3:'LOW',
-    api:{ name:'NIFS 정선해양관측', cost:'free', costLabel:'무료', url:'https://www.nifs.go.kr', note:'NIFS 자체 포털. 일부 데이터 PDF 공시.' } },
+    api:{ name:'NIFS 정선해양관측', cost:'free', costLabel:'무료', url:'https://www.nifs.go.kr', note:'NIFS 자체 포털. 일부 PDF 공시.' } },
   { n:'M40', t:'위성 SST 해류 등온선', theme:'해양',
     desc:'NOAA/Copernicus 위성 표층 수온 등온선. 회유 어종(참치·삼치·고등어) 핫스팟.',
     why:'원거리 마니아의 niche 요구. 일반 사용자 영향 거의 없음.',
     p1:'NA', p2:'LOW', p3:'LOW',
     api:{ name:'NOAA + Copernicus Marine', cost:'mixed', costLabel:'연구 무료, 상용 라이선스', url:'https://marine.copernicus.eu', note:'데이터 처리 인프라 큰 부담.' } },
 
-  // THEME 4 — 민물·저수지
+  // THEME 4 — 민물
   { n:'M18', t:'댐 방류·저수지 수위 (7일 추이)', theme:'민물',
     desc:'민물 저수지 수위 + 방류 일정. 지도 위 폴리곤에 <em>수위 게이지 + 방류 시작/종료 시각</em> 표시.',
     why:'대청호·충주호 등 방류 시작되면 붕어 입질이 며칠 죽음. 수위 변동·방류 정보는 민물 출조 가장 중요한 변수 중 하나. P1 박지영은 "방류 시작되면 출조 안 갑니다" 응답.',
     p1:'HIGH', p2:'NA', p3:'LOW',
-    api:{ name:'K-water + 한국농어촌공사 저수지', cost:'free', costLabel:'무료', url:'https://www.data.go.kr', note:'공공포털 WaterResourcesDataSearch + 농어촌공사 저수지 API.' } },
+    api:{ name:'K-water + 한국농어촌공사 저수지', cost:'free', costLabel:'무료', url:'https://www.data.go.kr', note:'공공포털 WaterResourcesDataSearch + 농어촌공사 저수지.' } },
 
-  // THEME 5 — 규제·금어기·금지구역
+  // THEME 5 — 규제
   { n:'M01', t:'금어기 어종·지역 자동 음영 표시', theme:'규제',
-    desc:'어종별 금어기(예: 우럭 5~6월 산란기·송어 시즌)와 지역별 어업권 제한을 지도 위에 음영으로. 마커 탭 시 "이 지역 5/15까지 우럭 산란기 → 잡으면 과태료 200만원" 경고.',
+    desc:'어종별 금어기와 지역별 어업권 제한을 지도 위에 음영으로. 마커 탭 시 "이 지역 5/15까지 우럭 산란기 → 잡으면 과태료 200만원" 경고.',
     why:'금어기 어종 포획 시 수산자원관리법 위반 (과태료 100~600만원). 12년차 마니아도 지자체별 규정이 자주 바뀌어서 폴리곤 깔려있으면 안심한다고 답. 초보·보트 예약자는 선장이 안내하므로 영향 약함.',
     p1:'HIGH', p2:'MID', p3:'LOW',
-    api:{ name:'해양수산부 수산자원관리법 + NIFS 금어기 고시', cost:'free', costLabel:'무료 · 법령 정적 데이터', url:'https://www.law.go.kr/lsInfoP.do?efYd=&lsiSeq=246517', note:'국가법령정보센터 + NIFS 고시. 연 1회 개정. 수동 파싱 + 검수 권장.' } },
+    api:{ name:'해양수산부 수산자원관리법 + NIFS 금어기', cost:'free', costLabel:'무료 · 법령', url:'https://www.law.go.kr/lsInfoP.do?efYd=&lsiSeq=246517', note:'국가법령정보센터 + NIFS 고시. 연 1회 개정.' } },
   { n:'M02', t:'낚시 금지·제한 구역 폴리곤', theme:'규제',
     desc:'양식장·어업권·해양보호구역·군 통제구역을 폴리곤으로 명시. 마커 클릭 시 사유 + 과태료.',
-    why:'양식장 인근 낚시는 양식업자와 분쟁 (고소·고발) 자주 발생. 어업권 구역 출조는 어업법 위반. 처음 가는 출조지에서 어디가 합법인지 모를 때 유용.',
+    why:'양식장 인근 낚시는 양식업자와 분쟁 자주 발생. 어업권 구역 출조는 어업법 위반. 처음 가는 출조지에서 어디가 합법인지 모를 때 유용.',
     p1:'HIGH', p2:'MID', p3:'LOW',
-    api:{ name:'해수부 어업권 + 환경부 해양보호구역(MPA) GIS', cost:'free', costLabel:'무료 · GIS Shapefile', url:'https://www.data.go.kr/data/15049913/openapi.do', note:'어업권원부 API + KHOA·MPA GIS Shapefile/GeoJSON. CDN 캐시 + 분기 동기화.' } },
+    api:{ name:'해수부 어업권 + 환경부 해양보호구역 GIS', cost:'free', costLabel:'무료 · GIS Shapefile', url:'https://www.data.go.kr/data/15049913/openapi.do', note:'어업권원부 API + KHOA·MPA GIS Shapefile.' } },
   { n:'G14', t:'면허·신분증·출입증 필요 여부', theme:'규제',
     desc:'<em>일부 갯바위·방파제는 출입증·낚시 면허 필요</em>한데 현장 가서 알게 되는 경우. 사전 안내.',
     why:'현장 출입증 없으면 헛걸음. 처음 가는 사용자가 모르고 갔다가 화나서 다시 안 오는 경우 발생.',
@@ -374,31 +376,31 @@ const FEATURES = [
     desc:'어종별 1인 일일 한도 (예: 감성돔 0마리·갈치 N마리)와 위반 시 처벌 안내.',
     why:'한도 초과 시 과태료. 자원 보호 측면. 다만 초보·보트 예약자는 선장이 안내.',
     p1:'MID', p2:'MID', p3:'LOW',
-    api:{ name:'해수부 수산자원관리법 고시', cost:'free', costLabel:'무료 · 법령', url:'https://www.law.go.kr', note:'국가법령정보센터 + 어종별 한도 수동 파싱.' } },
+    api:{ name:'해수부 수산자원관리법 고시', cost:'free', costLabel:'무료 · 법령', url:'https://www.law.go.kr', note:'국가법령정보센터 + 어종별 한도 파싱.' } },
   { n:'G16', t:'방생 의무 어종·크기 뱃지', theme:'규제',
     desc:'<em>"23cm 이하 감성돔 방생"</em> 같은 크기 규제를 어종 카드에 뱃지로.',
     why:'크기 규제를 사용자가 잘 모름. 어종 카드 뱃지 표시로 즉시 인지. 어종 보호로 장기적 자원 유지.',
     p1:'MID', p2:'MID', p3:'LOW',
-    api:{ name:'해수부 포획금지체장 고시', cost:'free', costLabel:'무료', url:'https://www.law.go.kr', note:'어종별 최소 크기 고시 파싱.' } },
+    api:{ name:'해수부 포획금지체장 고시', cost:'free', costLabel:'무료', url:'https://www.law.go.kr', note:'어종별 최소 크기 파싱.' } },
 
-  // THEME 6 — 출조 환경
+  // THEME 6 — 환경
   { n:'M10', t:'해경 출입항 통제 실시간 매칭', theme:'환경',
     desc:'해양경찰청 출입항 통제·풍랑주의보 데이터를 실시간으로 보트 위치와 매칭. <em>예약 항구가 통제되면 지도 마커에 차단 표시.</em>',
     why:'7~8월 풍랑주의보로 입출항 막히면 단체 예약 위약금 발생. 보트 운영자가 미리 안 알리는 경우도 많아 사용자 사전 인지가 중요.',
     p1:'NA', p2:'HIGH', p3:'MID',
-    api:{ name:'해양경찰청 출입항 통제 + 기상특보', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.data.go.kr/data/15053132/openapi.do', note:'공공포털 신청. 특보 발효 시 실시간. 항·포구별 출항 가능 여부는 지방청 공지 크롤링 병행.' } },
+    api:{ name:'해양경찰청 출입항 통제 + 기상특보', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.data.go.kr/data/15053132/openapi.do', note:'공공포털 신청. 특보 발효 시 실시간.' } },
   { n:'M22', t:'어시장 위치 + 어종 시세', theme:'환경',
     desc:'지역 어시장 위치 + 어종별 현재 시세. "직접 잡으면 절약" 가치 가시화.',
     why:'낚시 = 가성비 명분 만들기. 시세 비교로 회집 가격도 파악. 다만 마니아는 사용 빈도 낮음.',
     p1:'LOW', p2:'LOW', p3:'MID',
-    api:{ name:'KAMIS (농수산물유통공사)', cost:'free', costLabel:'무료', url:'https://www.kamis.or.kr', note:'KAMIS API 권장. 수협 직접 스크래핑은 차단 위험.' } },
+    api:{ name:'KAMIS (농수산물유통공사)', cost:'free', costLabel:'무료', url:'https://www.kamis.or.kr', note:'KAMIS API 권장.' } },
   { n:'G18', t:'간조 시 노출 갯바위 진입 가능 시간', theme:'환경',
     desc:'<em>간조 때만 걸어들어가는 여(餘) 포인트의 진입 가능 시간대 표시.</em>',
-    why:'물때 모르면 진입 불가능하거나 갇히는 사고 발생. 갯바위 출조에서 진입·탈출 타이밍이 생명. 다만 갯바위는 마니아 한정.',
+    why:'물때 모르면 진입 불가능하거나 갇히는 사고 발생. 갯바위 출조에서 진입·탈출 타이밍이 생명. 갯바위는 마니아 한정.',
     p1:'NA', p2:'MID', p3:'LOW',
-    api:{ name:'KHOA 조위 + 자체 지형 매핑', cost:'free', costLabel:'무료', url:'https://www.khoa.go.kr', note:'KHOA 조위 데이터 + 자체 갯바위 좌표 DB.' } },
+    api:{ name:'KHOA 조위 + 자체 지형 매핑', cost:'free', costLabel:'무료', url:'https://www.khoa.go.kr', note:'KHOA 조위 + 자체 갯바위 좌표 DB.' } },
 
-  // THEME 7 — 현장 편의
+  // THEME 7 — 편의
   { n:'M03', t:'24시 편의점 + 미끼·얼음 판매처', theme:'편의',
     desc:'항 인근 24시 편의점과 <em>새벽 영업 낚시점·살아있는 미끼(미꾸라지·청갯지렁이) 판매처</em>를 마커로.',
     why:'P1·P2 모두 미끼점은 HIGH. 새벽 4시 출항 전 살아있는 미끼 살 곳은 항구별로 1~2곳뿐. P3 초보는 김밥·핫바·멀미약 사러 편의점 자주 사용. P2 마니아는 편의점은 카카오맵으로 충분.',
@@ -418,7 +420,7 @@ const FEATURES = [
     desc:'야간 영업 약국 마커. 출조 1시간 전 멀미약·진통제 보충.',
     why:'P3 초보는 멀미약 없으면 출조 망함. 새벽 영업 약국 흔치 않아 사전 확인 필요. P1·P2는 비상약 차에 둠.',
     p1:'LOW', p2:'LOW', p3:'MID',
-    api:{ name:'건강보험심사평가원 약국 + 영업시간', cost:'free', costLabel:'무료', url:'https://www.hira.or.kr', note:'심평원 약국 API + UGC 영업시간 검증.' } },
+    api:{ name:'건강보험심사평가원 약국', cost:'free', costLabel:'무료', url:'https://www.hira.or.kr', note:'심평원 약국 API + UGC 영업시간 검증.' } },
   { n:'M25', t:'24시 주유소 (야간 이동)', theme:'편의',
     desc:'항 인근 24시 주유소 + 가격 비교.',
     why:'P1·P2 모두 차에 미리 주유. P3 초보도 미리 주유. 실제 활용도 낮음.',
@@ -428,7 +430,7 @@ const FEATURES = [
     desc:'항·선착장 AED 비치 위치 + 가까운 24시 응급의료기관 거리·진료시간.',
     why:'심정지 4분 골든타임에 AED 1km 이내 결정적. 60대 이상 출조 비중 35%. P1·P3 가족·고령 동반 시 안심 변수. 평소엔 잘 안 보지만 부모님 동반 시 확인.',
     p1:'MID', p2:'LOW', p3:'MID',
-    api:{ name:'보건복지부 E-Gen + AED 응급의료포털', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.e-gen.or.kr/openapi/openapi_main.do', note:'중앙응급의료센터. 응급실 가용 5분, AED 일 1회 갱신.' } },
+    api:{ name:'보건복지부 E-Gen + AED 응급의료포털', cost:'free', costLabel:'무료 · 1만/일', url:'https://www.e-gen.or.kr/openapi/openapi_main.do', note:'중앙응급의료센터.' } },
   { n:'M23', t:'펜션·민박 (원정 출조용)', theme:'편의',
     desc:'항 인근 펜션·민박. 출조 시간 기준 이동 시간 자동 계산.',
     why:'P1 1년에 4~5번 1박 출조 / P3 여친 동반 1박 / P2 원정 적음. 원정 출조 GMV 단독 대비 3.6배.',
@@ -439,7 +441,7 @@ const FEATURES = [
     why:'2박3일 원정 출조에 필요. 불법 차박은 단속·견인. 다만 사용자 비중 낮음.',
     p1:'LOW', p2:'LOW', p3:'LOW',
     api:{ name:'한국관광공사 TourAPI 4.0', cost:'free', costLabel:'무료 · 1천/일 (증액 가능)', url:'https://apiportal.knto.or.kr', note:'한국관광공사 별도 가입.' } },
-  { n:'G13', t:'단체 출조 픽업 집결지 (휴게소·역)', theme:'편의',
+  { n:'G13', t:'단체 출조 픽업 집결지', theme:'편의',
     desc:'서울 4명이 강원 출조 시 중간 집결 가능한 휴게소·역 핀.',
     why:'단체 출조 시 차량 공유 흔함. 중간 집결지 찾기 어려움이 진입 장벽. 다만 동호회만 활용.',
     p1:'LOW', p2:'MID', p3:'LOW',
@@ -450,10 +452,10 @@ const FEATURES = [
     p1:'LOW', p2:'LOW', p3:'LOW',
     api:{ name:'카카오로컬 + 환경부 충전소', cost:'free', costLabel:'무료', url:'https://www.ev.or.kr', note:'환경부 EV 충전소 API.' } },
 
-  // THEME 8 — 보트·자리 메타
+  // THEME 8 — 보트
   { n:'G04', t:'멀미 난이도 지표 (초보 적합도 1~5)', theme:'보트',
     desc:'<em>파고 + 항해시간 + 배 크기</em>를 자동 계산해서 "초보 적합도 ★★★" 점수를 보트 마커에 표시.',
-    why:'가족·초보 출조의 최대 걱정. 어린이가 멀미하면 다시 안 옴. P3 정수민은 멀미로 죽다 살아난 경험. P1도 가족 출조 시 의미 있음. P2는 적응되어 의미 약함. 민물엔 영향 없음.',
+    why:'가족·초보 출조의 최대 걱정. 어린이가 멀미하면 다시 안 옴. P3 정수민은 멀미로 죽다 살아난 경험. P1도 가족 출조 시 의미 있음. P2는 적응되어 의미 약함.',
     p1:'MID', p2:'LOW', p3:'HIGH',
     api:{ name:'KMA 파고 + 자체 보트 톤수 DB + 항해시간', cost:'free', costLabel:'무료 · 조합 계산', url:'#', note:'기상청 파고 + 선사 등록 정보. 자체 계산 공식.' } },
   { n:'G12', t:'가족·아동 친화 라벨 (보트 마커 메타)', theme:'보트',
@@ -463,12 +465,12 @@ const FEATURES = [
     api:{ name:'선사 등록 + UGC 검증', cost:'free', costLabel:'무료', url:'#', note:'선장 어드민 자진 등록 + UGC 검증.' } },
   { n:'G11', t:'동승자 모집 핀 (자리 1~2석 매칭)', theme:'보트',
     desc:'4인 보트에 자리 1개 남았을 때 마커에서 바로 "동승 구함" 표시.',
-    why:'운영자 자리 채우기 + 사용자 동행 구하기 양쪽 니즈. P2 동호회 운영자는 1~2자리 메꾸기 용도로 활용 가능. P1·P3는 모르는 사람과 동승 부담스러워함.',
+    why:'운영자 자리 채우기 + 사용자 동행 구하기 양쪽 니즈. P2 동호회 운영자는 1~2자리 메꾸기 용도. P1·P3는 모르는 사람과 동승 부담스러워함.',
     p1:'LOW', p2:'MID', p3:'MID',
     api:{ name:'자체 게시판 DB', cost:'free', costLabel:'무료 · 자체 시스템', url:'#', note:'자체 백엔드. 사용자 등록 + 매칭. 신원 검증 별도.' } },
   { n:'M33', t:'내 쿠폰 사용 가능 보트 ★ 표시', theme:'보트',
     desc:'사용자 보유 쿠폰을 사용 가능한 보트에만 지도 위 ★ + 할인 금액 미리보기.',
-    why:'발급된 쿠폰의 60%가 사용 안 되고 만료. ★ 표시로 사용률 ↑. P3 초보는 가격 민감 → HIGH. 마니아는 가격보다 자리·조황.',
+    why:'발급된 쿠폰의 60%가 사용 안 되고 만료. ★ 표시로 사용률 ↑. P3 초보는 가격 민감. 마니아는 가격보다 자리·조황.',
     p1:'MID', p2:'LOW', p3:'HIGH',
     api:{ name:'자체 쿠폰 DB + 프로모션 엔진', cost:'free', costLabel:'무료 · 자체 시스템', url:'#', note:'백엔드 자체 구현.' } },
 
@@ -482,7 +484,7 @@ const FEATURES = [
     desc:'기상·조류·달·UGC 데이터 학습 기반 <em>어종별 일별 1~10 활성도 점수</em>. 보트 마커 또는 어종 칩에 표시.',
     why:'22가지 변수를 1점수로 압축. UGC 누적될수록 정확도 ↑ — 시간이 흐를수록 경쟁사가 따라잡기 어려운 자산. M13 AI 추천의 기반 데이터.',
     p1:'MID', p2:'MID', p3:'MID',
-    api:{ name:'자체 ML (LightGBM / XGBoost)', cost:'free', costLabel:'무료 · 자체 학습', url:'https://lightgbm.readthedocs.io', note:'기상·해양·UGC로 학습. 일 1회 배치. 초기 룰베이스 → ML 전환.' } },
+    api:{ name:'자체 ML (LightGBM / XGBoost)', cost:'free', costLabel:'무료 · 자체 학습', url:'https://lightgbm.readthedocs.io', note:'기상·해양·UGC로 학습. 일 1회 배치.' } },
   { n:'G17', t:'부유물·기름띠 사용자 제보 핀', theme:'UGC',
     desc:'출항 직전 항구 기름 유출·쓰레기섬 유저 신고 핀.',
     why:'기름띠·쓰레기는 출항 자체를 망침. 미리 알면 다른 항으로 변경 가능. 환경 신고로 사회적 가치.',
@@ -490,15 +492,128 @@ const FEATURES = [
     api:{ name:'UGC 신고 + 사진', cost:'free', costLabel:'무료', url:'#', note:'자체 신고 시스템.' } },
 ];
 
-const KEY = 'af-map-decisions-v6';
-const decisions = JSON.parse(localStorage.getItem(KEY) || '{}');
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Firebase 초기화 + Auth + Firestore listener
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const syncPill = document.getElementById('syncPill');
+const fbNotice = document.getElementById('fbNotice');
 
+let decisions = {};   // 메모리 상태 — Firestore에서 sync 받음
+let auth = null;
+let db = null;
+let currentUid = null;
+let useFirebase = false;
+let localFallbackKey = 'af-map-decisions-v7-local';
+
+function setSyncStatus(state, text){
+  syncPill.className = 'sync-pill ' + state;
+  syncPill.textContent = text;
+}
+
+function isConfigPlaceholder(cfg){
+  return Object.values(cfg).some(v => typeof v === 'string' && v.includes('REPLACE_ME'));
+}
+
+if (isConfigPlaceholder(firebaseConfig)){
+  // Firebase 설정 안 됨 — 로컬 fallback
+  useFirebase = false;
+  setSyncStatus('error', '로컬 저장 모드 (Firebase 설정 필요)');
+  decisions = JSON.parse(localStorage.getItem(localFallbackKey) || '{}');
+  renderAll();
+} else {
+  // Firebase 초기화
+  fbNotice.classList.add('hide');
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    useFirebase = true;
+    setSyncStatus('', '연결 중…');
+
+    // 익명 로그인
+    signInAnonymously(auth).catch(err => {
+      console.error('Anonymous sign-in failed:', err);
+      setSyncStatus('error', '인증 실패 — 익명 로그인 활성화 확인');
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user){
+        currentUid = user.uid;
+        setSyncStatus('connected', 'Firebase 연결됨');
+        // Realtime listener
+        const colRef = collection(db, COLLECTION_NAME);
+        onSnapshot(colRef, (snap) => {
+          decisions = {};
+          snap.forEach(doc => {
+            const d = doc.data();
+            if (d.decision && d.decision !== 'unset'){
+              decisions[doc.id] = d.decision;
+            }
+          });
+          renderAll();
+        }, (err) => {
+          console.error('Firestore listen error:', err);
+          setSyncStatus('error', '실시간 동기화 오류 — 권한 확인');
+        });
+      }
+    });
+  } catch (e){
+    console.error('Firebase init failed:', e);
+    useFirebase = false;
+    setSyncStatus('error', '초기화 실패 — 로컬 모드');
+    decisions = JSON.parse(localStorage.getItem(localFallbackKey) || '{}');
+    renderAll();
+  }
+}
+
+async function writeDecision(featureCode, decision){
+  if (useFirebase && db && currentUid){
+    try {
+      const ref = doc(db, COLLECTION_NAME, featureCode);
+      if (decision === null){
+        await deleteDoc(ref);
+      } else {
+        await setDoc(ref, {
+          decision: decision,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUid
+        });
+      }
+    } catch (e){
+      console.error('Write error:', e);
+      setSyncStatus('error', '쓰기 실패 — 권한 확인');
+    }
+  } else {
+    if (decision === null){
+      delete decisions[featureCode];
+    } else {
+      decisions[featureCode] = decision;
+    }
+    localStorage.setItem(localFallbackKey, JSON.stringify(decisions));
+    renderAll();
+  }
+}
+
+async function resetAll(){
+  if (useFirebase && db){
+    // 모든 doc 삭제
+    const codes = Object.keys(decisions);
+    for (const code of codes){
+      try { await deleteDoc(doc(db, COLLECTION_NAME, code)); } catch(e){}
+    }
+  } else {
+    decisions = {};
+    localStorage.removeItem(localFallbackKey);
+    renderAll();
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// UI 렌더링
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function impPill(p, v){
-  return `<div class="imp-cell">
-    <div class="imp-cell-l">${p}</div>
-    <div class="imp-cell-p">${p==='P1'?'민물 마니아':(p==='P2'?'바다 마니아':'초보·가족')}</div>
-    <div class="imp-cell-v ${v}">${v==='NA'?'영향 없음':v}</div>
-  </div>`;
+  const label = p==='P1'?'민물 마니아':(p==='P2'?'바다 마니아':'초보·가족');
+  return `<div class="imp-cell"><div class="imp-cell-l">${p}</div><div class="imp-cell-p">${label}</div><div class="imp-cell-v ${v}">${v==='NA'?'영향 없음':v}</div></div>`;
 }
 
 function renderItem(f){
@@ -506,26 +621,16 @@ function renderItem(f){
   return `
     <div class="item ${dec}" data-n="${f.n}" data-theme="${f.theme}" data-dec="${dec}" data-p1="${f.p1}" data-p2="${f.p2}" data-p3="${f.p3}">
       <div class="item-top">
-        <div class="item-num-col">
-          <div class="item-num">${f.n}</div>
-        </div>
+        <div class="item-num-col"><div class="item-num">${f.n}</div></div>
         <div class="item-body">
           <div class="item-t">${f.t}</div>
           <div class="item-d">${f.desc}</div>
-          <div class="item-why">
-            <div class="item-why-l">왜 필요한가</div>
-            <div class="item-why-body">${f.why}</div>
-          </div>
-          <div class="imp-table">
-            ${impPill('P1', f.p1)}
-            ${impPill('P2', f.p2)}
-            ${impPill('P3', f.p3)}
-          </div>
+          <div class="item-why"><div class="item-why-l">왜 필요한가</div><div class="item-why-body">${f.why}</div></div>
+          <div class="imp-table">${impPill('P1',f.p1)}${impPill('P2',f.p2)}${impPill('P3',f.p3)}</div>
           <div class="item-src">
             <div class="item-src-l">데이터 소스</div>
             <span class="item-cost ${f.api.cost==='paid'?'paid':(f.api.cost==='mixed'?'mixed':'')}">${f.api.cost==='free'?'FREE':(f.api.cost==='paid'?'PAID':'MIXED')}</span>
-            <span class="item-cost-detail">${f.api.costLabel}</span>
-            <br>
+            <span class="item-cost-detail">${f.api.costLabel}</span><br>
             <a class="item-api-link" href="${f.api.url}" target="_blank">${f.api.name}</a>
             <div class="item-src-note">${f.api.note}</div>
           </div>
@@ -584,19 +689,19 @@ function applyFilters(){
   });
 }
 
-document.body.addEventListener('click', e=>{
+// 이벤트 위임
+document.body.addEventListener('click', async e=>{
   const btn = e.target.closest('.dec-btn');
   if (btn){
     const item = btn.closest('.item');
     const n = item.dataset.n;
     const d = btn.dataset.d;
-    if (decisions[n] === d) { delete decisions[n]; }
-    else { decisions[n] = d; }
-    localStorage.setItem(KEY, JSON.stringify(decisions));
-    const f = FEATURES.find(x=>x.n===n);
-    item.outerHTML = renderItem(f);
-    updateCounts();
-    applyFilters();
+    // 같은 결정 한번 더 누르면 해제
+    if (decisions[n] === d){
+      await writeDecision(n, null);
+    } else {
+      await writeDecision(n, d);
+    }
     return;
   }
   const tb = e.target.closest('#filterAll, #filterUnset, #filterGo, #filterHold, #filterNogo');
@@ -612,22 +717,18 @@ document.body.addEventListener('click', e=>{
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '지도기능_결정_v6_' + new Date().toISOString().slice(0,10) + '.json';
+    a.download = '지도기능_결정_v7_' + new Date().toISOString().slice(0,10) + '.json';
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url), 100);
   }
   if (e.target.id === 'resetBtn'){
-    if (confirm('모든 결정 초기화?')){
-      Object.keys(decisions).forEach(k=>delete decisions[k]);
-      localStorage.removeItem(KEY);
-      renderAll();
+    if (confirm('모든 방문자의 결정이 초기화됩니다. 계속할까요?')){
+      await resetAll();
     }
   }
 });
 document.getElementById('searchInput').addEventListener('input', applyFilters);
 document.getElementById('impFilter').addEventListener('change', applyFilters);
-
-renderAll();
 </script>
 </body>
 </html>
