@@ -138,8 +138,75 @@ footer{margin-top:48px;padding:24px 0;text-align:center;color:var(--ink-4);font:
   .item-t{font-size:18px;}
 }
 </style>
+
+<style id="v12-self-tag-css">
+.src-tag {
+  display: inline-block;
+  font: 700 11px/1 Pretendard, sans-serif;
+  letter-spacing: -0.02em;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  margin-right: 10px;
+  margin-bottom: 6px;
+  margin-top: 8px;
+  vertical-align: middle;
+}
+.src-self-dev {
+  background: rgba(124,58,237,0.12);
+  color: #6D28D9;
+  border: 1.5px solid rgba(124,58,237,0.30);
+}
+.src-self-collect {
+  background: rgba(245,158,11,0.14);
+  color: #B45309;
+  border: 1.5px solid rgba(245,158,11,0.34);
+}
+.src-hybrid {
+  background: rgba(59,130,246,0.10);
+  color: #1D4ED8;
+  border: 1.5px solid rgba(59,130,246,0.28);
+}
+.item-api-name-static {
+  color: #191919;
+  font-weight: 700;
+  vertical-align: middle;
+  margin-left: 2px;
+  line-height: 1.5;
+}
+.item-api-link {
+  margin-left: 2px;
+  line-height: 1.5;
+}
+.item-api-aux {
+  margin-top: 8px;
+  margin-bottom: 2px;
+  font-size: 11.5px;
+  color: #6B7280;
+  line-height: 1.5;
+}
+.item-api-aux a {
+  color: #6B7280;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.item-src-note {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+.item-cost-detail {
+  margin-right: 4px;
+}
+.item-src .item-cost {
+  margin-right: 6px;
+}
+</style>
 </head>
-<body>
+<body><div style="margin:20px auto; max-width:1100px; padding:14px 20px; border-radius:12px; background:rgba(124,58,237,0.08); border:1.5px solid rgba(124,58,237,0.25); font:14px/1.65 'Pretendard',sans-serif; letter-spacing:-0.02em; color:#4C1D95;">
+외부 데이터 소스가 없거나 본인이 만들어야 하는 <b style="color:#7C3AED;">23개</b> 항목에 색 태그 부착 (v13 endpoint 전수 정밀화):<br>
+<span class="src-tag src-self-dev" style="font-size:10px; padding:3px 8px; margin-left:0; margin-top:6px;">자체개발필요</span> M13·M14·M15·M27·M33·G11,
+<span class="src-tag src-self-collect" style="font-size:10px; padding:3px 8px;">자체수집필요</span> M26·G14·G17,
+<span class="src-tag src-hybrid" style="font-size:10px; padding:3px 8px;">혼합</span> M03·M04·M16·G04·G12·G18·M24·M01·M02·M06·M07·M19·G15·G16. OpenAI·Web Speech·LightGBM 등은 "참고 라이브러리"로 분리 표시.
+</div>
 
 <div id="syncPill" class="sync-pill">연결 중…</div>
 
@@ -248,44 +315,44 @@ const firebaseConfig = {
 const DB_PATH = "map-decisions";
 
 const FEATURES = [
-  {n:'M13',t:'AI 추천 카드 — "오늘은 이 보트"',theme:'UX',desc:'탐색탭 들어오자마자 화면 위쪽에 <em>"오늘은 선장님호 영흥 갈치 추천"</em> 카드 1장이 떠요. 이유 3줄(수온 올라감·기압 떨어지는 중·잔여 2석)이 함께 보입니다.',why:'<b>낚시는 결정할 변수가 너무 많아요.</b> 풍·파·수온·조류·물때·미끼·자리·가격을 사용자가 직접 비교하기 어렵기 때문에 AI가 추려서 1장으로 보여줍니다. 초보·신규 사용자가 첫 진입에서 길을 잃지 않게 하는 진입점입니다.',p1:'MID',p2:'LOW',p3:'HIGH',api:{name:'자체 ML 룰베이스 + OpenAI LLM 보조',cost:'mixed',costLabel:'자체개발 + 일 약 $20',url:'https://platform.openai.com/docs/api-reference',note:'OpenAI GPT-4o-mini 추천 (응답 비용 저렴). 룰엔진 자체 구현.'}},
-  {n:'M14',t:'자연어 검색 — "갈치 야간 풍 6 이하"',theme:'UX',desc:'검색바에 일상 언어로 입력하면 어종·시간·풍속을 자동으로 분석해 맞는 보트만 지도에 표시. 음성 마이크도 같이.',why:'<b>초보는 필터 9개를 다루기 어려워합니다.</b> 자연어 한 줄 입력은 학습 시간이 거의 없어요. 다만 "풍 6"이라는 표현 자체를 모르는 진짜 초보에게는 추천 칩(초보 추천·가까운 곳·싼 곳)이 더 유효합니다.',p1:'MID',p2:'LOW',p3:'LOW',api:{name:'자체 NLP 키워드 파서 + Web Speech API',cost:'free',costLabel:'무료 · 자체개발 + 브라우저 내장',url:'https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API',note:'Web Speech API는 모바일웹에서 무료.'}},
-  {n:'M15',t:'마커 길게 누르기 — 자리 단면도 미리보기',theme:'UX',desc:'지도 마커를 <em>0.5초 동안 누르고 있으면 작은 popup으로 자리 단면도와 최근 10회 평균 마릿수, 이번 시즌 어종 비율</em>이 떠요. 위로 끌면 풀 화면 예약 페이지로 진입. 햅틱 진동도 같이.',why:'마니아가 가장 중요하게 보는 정보가 자리 단면도인데, 현재는 마커→상세→자리 단면도 3단계 진입이라 너무 길어요. 길게 누르기 한 번으로 1단계. 단톡방 의사결정도 빨라집니다.',p1:'MID',p2:'HIGH',p3:'MID',api:{name:'자체 + 자리 데이터 DB',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'CSS scale + opacity + 햅틱 API.'}},
-  {n:'M05',t:'민물 출조 — 기압 6시간 변화 추이',theme:'기상',desc:'<em>"지금 기압이 떨어지는 중인지"</em>를 6시간 그래프로 보여주고, 변화량("↓ 4hPa")을 마커 옆 floating으로 표시.',why:'민물 낚시(붕어·배스)는 풍이나 파도보다 기압이 훨씬 중요해요. 기압이 떨어지기 직전 1~2시간 동안 어종이 평소보다 잘 잡힙니다. P1 박지영은 12년 경험으로 체감, 매주 보겠다고 답.',p1:'HIGH',p2:'MID',p3:'LOW',api:{name:'KMA AWS (자동기상관측)',cost:'free',costLabel:'무료 · 운영 10만/일 신청 가능',url:'https://data.kma.go.kr/data/grnd/selectAwsRltmList.do?pgmNo=56',note:'KMA AWS 1분 단위 데이터 페이지 (공공포털 신청 후 즉시 발급).'}},
-  {n:'M06',t:'풍·파고 4모델 비교 (ECMWF·GFS·ICON·UKMO)',theme:'기상',desc:'세계 4개 기상 모델을 동시에 보여주는 라인 차트. <em>안전 임계값(풍 6m/s, 파도 1.2m)</em>을 가로선으로, 모델 간 격차가 큰 시간대 표시.',why:'단일 모델 오차가 클 때 결항 위험을 사전 인지. P2 윤성호는 모델 간 0.5m 이상 격차면 출조 취소 근거로 사용. 마니아는 매주 보지만, 민물·초보에게는 의미 약함.',p1:'LOW',p2:'HIGH',p3:'LOW',api:{name:'KMA(기상청) + 보조 Stormglass·Open-Meteo',cost:'mixed',costLabel:'KMA 무료 + Stormglass $49/mo (옵션)',url:'https://apihub.kma.go.kr/',note:'KMA Hub 기본 + Stormglass(https://stormglass.io/marine-weather-api/) 4모델 fallback.'}},
+  {n:'M13',t:'AI 추천 카드 — "오늘은 이 보트"',theme:'UX',desc:'탐색탭 들어오자마자 화면 위쪽에 <em>"오늘은 선장님호 영흥 갈치 추천"</em> 카드 1장이 떠요. 이유 3줄(수온 올라감·기압 떨어지는 중·잔여 2석)이 함께 보입니다.',why:'<b>낚시는 결정할 변수가 너무 많아요.</b> 풍·파·수온·조류·물때·미끼·자리·가격을 사용자가 직접 비교하기 어렵기 때문에 AI가 추려서 1장으로 보여줍니다. 초보·신규 사용자가 첫 진입에서 길을 잃지 않게 하는 진입점입니다.',p1:'MID',p2:'LOW',p3:'HIGH',api:{tag:'self-dev',name:'자체 ML 룰베이스 + OpenAI LLM 보조',cost:'mixed',costLabel:'자체개발 + 일 약 $20',url:'https://platform.openai.com/docs/api-reference',note:'OpenAI GPT-4o-mini 추천 (응답 비용 저렴). 룰엔진 자체 구현.'}},
+  {n:'M14',t:'자연어 검색 — "갈치 야간 풍 6 이하"',theme:'UX',desc:'검색바에 일상 언어로 입력하면 어종·시간·풍속을 자동으로 분석해 맞는 보트만 지도에 표시. 음성 마이크도 같이.',why:'<b>초보는 필터 9개를 다루기 어려워합니다.</b> 자연어 한 줄 입력은 학습 시간이 거의 없어요. 다만 "풍 6"이라는 표현 자체를 모르는 진짜 초보에게는 추천 칩(초보 추천·가까운 곳·싼 곳)이 더 유효합니다.',p1:'MID',p2:'LOW',p3:'LOW',api:{tag:'self-dev',name:'자체 NLP 키워드 파서 + Web Speech API',cost:'free',costLabel:'무료 · 자체개발 + 브라우저 내장',url:'https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API',note:'Web Speech API는 모바일웹에서 무료.'}},
+  {n:'M15',t:'마커 길게 누르기 — 자리 단면도 미리보기',theme:'UX',desc:'지도 마커를 <em>0.5초 동안 누르고 있으면 작은 popup으로 자리 단면도와 최근 10회 평균 마릿수, 이번 시즌 어종 비율</em>이 떠요. 위로 끌면 풀 화면 예약 페이지로 진입. 햅틱 진동도 같이.',why:'마니아가 가장 중요하게 보는 정보가 자리 단면도인데, 현재는 마커→상세→자리 단면도 3단계 진입이라 너무 길어요. 길게 누르기 한 번으로 1단계. 단톡방 의사결정도 빨라집니다.',p1:'MID',p2:'HIGH',p3:'MID',api:{tag:'self-dev',name:'자체 + 자리 데이터 DB',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'CSS scale + opacity + 햅틱 API.'}},
+  {n:'M05',t:'민물 출조 — 기압 6시간 변화 추이',theme:'기상',desc:'<em>"지금 기압이 떨어지는 중인지"</em>를 6시간 그래프로 보여주고, 변화량("↓ 4hPa")을 마커 옆 floating으로 표시.',why:'민물 낚시(붕어·배스)는 풍이나 파도보다 기압이 훨씬 중요해요. 기압이 떨어지기 직전 1~2시간 동안 어종이 평소보다 잘 잡힙니다. P1 박지영은 12년 경험으로 체감, 매주 보겠다고 답.',p1:'HIGH',p2:'MID',p3:'LOW',api:{name:'KMA AWS 자동기상관측 (v13 정밀화)',cost:'free',costLabel:'무료 · 운영 10만/일',url:'https://apihub.kma.go.kr/',note:'⚠ v13 정밀화: data.kma.go.kr/data/grnd/selectAwsRltmList.do는 페이지. 실제 API는 apihub.kma.go.kr 지상관측 카테고리 (기온·강수·바람 등). 인증키 발급 필요.'}},
+  {n:'M06',t:'풍·파고 4모델 비교 (ECMWF·GFS·ICON·UKMO)',theme:'기상',desc:'세계 4개 기상 모델을 동시에 보여주는 라인 차트. <em>안전 임계값(풍 6m/s, 파도 1.2m)</em>을 가로선으로, 모델 간 격차가 큰 시간대 표시.',why:'단일 모델 오차가 클 때 결항 위험을 사전 인지. P2 윤성호는 모델 간 0.5m 이상 격차면 출조 취소 근거로 사용. 마니아는 매주 보지만, 민물·초보에게는 의미 약함.',p1:'LOW',p2:'HIGH',p3:'LOW',api:{tag:'hybrid',name:'KMA + ECMWF·GFS·ICON·UKMO 4모델 (v13 정밀화)',cost:'mixed',costLabel:'KMA 무료 + 외국 모델 별도',url:'https://apihub.kma.go.kr/',note:'⚠ v13 정밀화: KMA apihub는 단기예보·해양관측 부이만. <b>ECMWF·GFS·ICON·UKMO 4모델 비교는 Open-Meteo(open-meteo.com)·Stormglass·NOMADS 등 외국 API 통합 필요</b>. 한 endpoint로 4모델 다 받을 수 없음.'}},
   {n:'M09',t:'대기질 PM10·PM2.5 4단계 색상',theme:'기상',desc:'에어코리아 데이터를 4단계(좋음·보통·나쁨·매우나쁨)로 지도에 오버레이.',why:'PM 75µg/m³ 이상 출조는 천식·심혈관 환자에게 발작 위험. 가족 출조 시 어린이 보호 차원에서 중요.',p1:'HIGH',p2:'MID',p3:'HIGH',api:{name:'에어코리아 (환경공단)',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/tcs/dss/selectApiDataDetailView.do?publicDataPk=15073861',note:'대기오염정보 OpenAPI (한국환경공단). 1시간 갱신.'}},
-  {n:'M17',t:'낙뢰 실황 셀 (10분 단위)',theme:'기상',desc:'10분 단위 낙뢰 발생 셀 시각화. 출조 위치 반경 5km 내 감지 시 지도에 점멸 표시.',why:'보트는 낚싯대(전도체) + 평지 + 금속으로 낙뢰 최고 위험 조건. 국내 출조 낙뢰 사상자 연 평균 8명(해경).',p1:'HIGH',p2:'MID',p3:'HIGH',api:{name:'KMA 낙뢰관측 API',cost:'free',costLabel:'무료 · 1만/일',url:'https://data.kma.go.kr/data/lightning/lightningRltmList.do?pgmNo=641&tabNo=2',note:'KMA 낙뢰관측 실시간 페이지.'}},
-  {n:'M07',t:'해파리·적조 발생 해역 폴리곤',theme:'해양',desc:'NIFS 해파리속보·적조속보를 폴리곤으로 지도에 표시.',why:'해파리 쏘임은 응급실 사고 위험, 적조 해역은 어획량 90% 감소. 민물엔 영향 없음.',p1:'NA',p2:'HIGH',p3:'MID',api:{name:'NIFS 해파리속보·적조속보',cost:'free',costLabel:'무료 · PDF/HTML 공시',url:'https://www.nifs.go.kr/rtm/TRS/gispop/redtide.jsp',note:'NIFS 적조 GIS · 해파리속보는 nifs.go.kr/portal/me/jelyB/.'}},
-  {n:'M08',t:'조류 방향·유속 화살표',theme:'해양',desc:'지도 위 <em>조류 화살표 + 노트(knot) 수치</em>로 흐름 시각화.',why:'조류 방향은 채비 흐름·어종 회유에 결정적. 조류 없는 정조 시간대는 거의 입질 없음. 민물엔 영향 없음.',p1:'NA',p2:'HIGH',p3:'LOW',api:{name:'KHOA 조류예보',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.khoa.go.kr/oceangrid/koofs/kor/seawf/sea_wf.do',note:'KHOA KOOFS 실시간 해양 (조류 예측 데이터).'}},
+  {n:'M17',t:'낙뢰 실황 셀 (10분 단위)',theme:'기상',desc:'10분 단위 낙뢰 발생 셀 시각화. 출조 위치 반경 5km 내 감지 시 지도에 점멸 표시.',why:'보트는 낚싯대(전도체) + 평지 + 금속으로 낙뢰 최고 위험 조건. 국내 출조 낙뢰 사상자 연 평균 8명(해경).',p1:'HIGH',p2:'MID',p3:'HIGH',api:{name:'KMA 낙뢰관측 API (v13 정밀화)',cost:'free',costLabel:'무료 · 1만/일',url:'https://apihub.kma.go.kr/',note:'⚠ v13 정밀화: data.kma.go.kr/data/lightning/lightningRltmList.do는 페이지. 실제 API는 apihub.kma.go.kr에서 인증키 발급 후 사용.'}},
+  {n:'M07',t:'해파리·적조 발생 해역 폴리곤',theme:'해양',desc:'NIFS 해파리속보·적조속보를 폴리곤으로 지도에 표시.',why:'해파리 쏘임은 응급실 사고 위험, 적조 해역은 어획량 90% 감소. 민물엔 영향 없음.',p1:'NA',p2:'HIGH',p3:'MID',api:{tag:'hybrid',name:'NIFS 적조·해파리 정보 (v13 정밀화)',cost:'free',costLabel:'무료 · 웹 공시',url:'https://www.nifs.go.kr/rtm/TRS/gispop/redtide.jsp',note:'⚠ v13 정밀화: <b>OpenAPI 매우 적음 — 웹페이지 공시 위주</b>. 적조정보시스템 페이지(rtm/TRS/gispop/redtide.jsp) 스크래핑 또는 자체 수집 필요. 어장환경관측자료(15089066)와 별개.'}},
+  {n:'M08',t:'조류 방향·유속 화살표',theme:'해양',desc:'지도 위 <em>조류 화살표 + 노트(knot) 수치</em>로 흐름 시각화.',why:'조류 방향은 채비 흐름·어종 회유에 결정적. 조류 없는 정조 시간대는 거의 입질 없음. 민물엔 영향 없음.',p1:'NA',p2:'HIGH',p3:'LOW',api:{name:'KHOA 조류예보 (v13 정밀화)',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/data/15156024/openapi.do',note:'⚠ v13 정밀화: 공공데이터 15156024 (KHOA 직접 API khoa.go.kr/api/oceangrid/fcTidalCurrent/search.do는 곧 중단 예정).'}},
   {n:'M12',t:'KASI 천문 — 달 위상·일출·일몰',theme:'해양',desc:'사리·조금 + 월령 그래프 + 정확한 일출·일몰·달뜨고짐.',why:'야간 출조는 달 위상에 따라 어획량이 크게 다름. 보름달 야간 갈치는 잘 안 잡히고 그믐이 정점.',p1:'MID',p2:'HIGH',p3:'LOW',api:{name:'KASI 천문계산',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/data/15012688/openapi.do',note:'공공포털 AstroEventInfoService.'}},
-  {n:'M19',t:'NIFS 정선해양관측 — 저층 수온·DO·염분',theme:'해양',desc:'표층 외 <em>수심별 수온(10/30/50m) + 용존산소 + 염분</em>. 마니아 모드 전용.',why:'갈치는 수온 18~22℃ 층에 군집. 표층만 보면 못 맞춤. 저층 수온은 어종 활성도 판단에 결정적.',p1:'NA',p2:'HIGH',p3:'LOW',api:{name:'NIFS 정선해양관측',cost:'free',costLabel:'무료',url:'https://www.nifs.go.kr/kodc/soo_list.kodc',note:'NIFS KODC 정선해양관측. 격월 갱신.'}},
+  {n:'M19',t:'NIFS 정선해양관측 — 저층 수온·DO·염분',theme:'해양',desc:'표층 외 <em>수심별 수온(10/30/50m) + 용존산소 + 염분</em>. 마니아 모드 전용.',why:'갈치는 수온 18~22℃ 층에 군집. 표층만 보면 못 맞춤. 저층 수온은 어종 활성도 판단에 결정적.',p1:'NA',p2:'HIGH',p3:'LOW',api:{tag:'hybrid',name:'NIFS 정선해양관측 (v13 정밀화)',cost:'free',costLabel:'무료 · 페이지 검색',url:'https://www.nifs.go.kr/openApi/actionOpenapiInfoList.do',note:'⚠ v13 정밀화: KODC 정선해양관측 페이지(nifs.go.kr/kodc/soo_list.kodc)는 검색 UI일 뿐 OpenAPI 아님. NIFS OpenAPI 목록 확인 필요. 어장환경관측 15089066은 별개 데이터.'}},
   {n:'M40',t:'위성 SST 해류 등온선',theme:'해양',desc:'NOAA/Copernicus 위성 표층 수온 등온선.',why:'원거리 마니아의 niche 요구. 일반 사용자 영향 거의 없음.',p1:'NA',p2:'LOW',p3:'LOW',api:{name:'NOAA + Copernicus Marine',cost:'mixed',costLabel:'연구 무료, 상용 라이선스',url:'https://data.marine.copernicus.eu/products',note:'Copernicus Marine 데이터 카탈로그. 처리 인프라 큰 부담.'}},
-  {n:'M18',t:'댐 방류·저수지 수위 (7일 추이)',theme:'민물',desc:'민물 저수지 수위 + 방류 일정. 지도 위 폴리곤에 <em>수위 게이지 + 방류 시작/종료 시각</em> 표시.',why:'대청호·충주호 등 방류 시작되면 붕어 입질이 며칠 죽음. 수위 변동·방류 정보는 민물 출조 가장 중요한 변수 중 하나.',p1:'HIGH',p2:'NA',p3:'LOW',api:{name:'K-water + 한국농어촌공사 저수지',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15099110/openapi.do',note:'K-water 수문 운영 정보 + 농어촌공사 저수지 API.'}},
-  {n:'M01',t:'금어기 어종·지역 자동 음영 표시',theme:'규제',desc:'어종별 금어기와 지역별 어업권 제한을 지도 위에 음영으로. 마커 탭 시 "이 지역 5/15까지 우럭 산란기 → 잡으면 과태료 200만원" 경고.',why:'금어기 어종 포획 시 수산자원관리법 위반 (과태료 100~600만원). 12년차 마니아도 지자체별 규정이 자주 바뀌어서 폴리곤 깔려있으면 안심한다고 답.',p1:'HIGH',p2:'MID',p3:'LOW',api:{name:'해양수산부 수산자원관리법 + NIFS 금어기',cost:'free',costLabel:'무료 · 법령',url:'https://www.law.go.kr/lsInfoP.do?lsiSeq=105146',note:'수산자원관리법 본법 + NIFS 금어기 고시.'}},
-  {n:'M02',t:'낚시 금지·제한 구역 폴리곤',theme:'규제',desc:'양식장·어업권·해양보호구역·군 통제구역을 폴리곤으로 명시.',why:'양식장 인근 낚시는 양식업자와 분쟁 자주 발생. 어업권 구역 출조는 어업법 위반.',p1:'HIGH',p2:'MID',p3:'LOW',api:{name:'해수부 어업권 + 환경부 해양보호구역 GIS',cost:'free',costLabel:'무료 · GIS Shapefile',url:'https://vadahub.go.kr/user/openAPI/openAPIIntro.do',note:'해수부 공동활용체계(VadaHub) + KHOA·MPA GIS Shapefile.'}},
-  {n:'G14',t:'면허·신분증·출입증 필요 여부',theme:'규제',desc:'<em>일부 갯바위·방파제는 출입증·낚시 면허 필요</em>.',why:'현장 출입증 없으면 헛걸음.',p1:'HIGH',p2:'MID',p3:'LOW',api:{name:'지자체 항만 관리 데이터',cost:'free',costLabel:'무료 · 수동 수집',url:'#',note:'지자체별 출입증 정책 수동 수집.'}},
-  {n:'G15',t:'포획량 일일 한도 카운터',theme:'규제',desc:'어종별 1인 일일 한도와 위반 시 처벌 안내.',why:'한도 초과 시 과태료. 자원 보호.',p1:'MID',p2:'MID',p3:'LOW',api:{name:'해수부 수산자원관리법 고시',cost:'free',costLabel:'무료 · 법령',url:'https://www.law.go.kr/lsInfoP.do?lsiSeq=105146',note:'수산자원관리법 본법 + 어종별 한도 파싱.'}},
-  {n:'G16',t:'방생 의무 어종·크기 뱃지',theme:'규제',desc:'<em>"23cm 이하 감성돔 방생"</em> 같은 크기 규제를 어종 카드에 뱃지로.',why:'크기 규제를 사용자가 잘 모름. 어종 보호.',p1:'MID',p2:'MID',p3:'LOW',api:{name:'해수부 포획금지체장 고시',cost:'free',costLabel:'무료',url:'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267731',note:'수산자원관리법 시행령(별표) + 어종별 최소 크기.'}},
-  {n:'M10',t:'해경 출입항 통제 실시간 매칭',theme:'환경',desc:'해양경찰청 출입항 통제·풍랑주의보 데이터를 실시간으로 보트 위치와 매칭.',why:'7~8월 풍랑주의보로 입출항 막히면 단체 예약 위약금 발생.',p1:'NA',p2:'HIGH',p3:'MID',api:{name:'해양경찰청 출입항 통제 + 기상특보',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/data/15089993/openapi.do',note:'해양경찰청 일별 출항통계 OpenAPI + 기상특보.'}},
-  {n:'M22',t:'어시장 위치 + 어종 시세',theme:'환경',desc:'지역 어시장 위치 + 어종별 현재 시세. "직접 잡으면 절약" 가치 가시화.',why:'낚시 = 가성비 명분 만들기.',p1:'LOW',p2:'LOW',p3:'MID',api:{name:'KAMIS (농수산물유통공사)',cost:'free',costLabel:'무료',url:'https://www.kamis.or.kr/customer/reference/openapi_list.do',note:'KAMIS OpenAPI 안내 페이지.'}},
-  {n:'G18',t:'간조 시 노출 갯바위 진입 가능 시간',theme:'환경',desc:'<em>간조 때만 걸어들어가는 여(餘) 포인트의 진입 가능 시간대 표시.</em>',why:'물때 모르면 진입 불가능하거나 갇히는 사고 발생.',p1:'NA',p2:'MID',p3:'LOW',api:{name:'KHOA 조위 + 자체 지형 매핑',cost:'free',costLabel:'무료',url:'https://www.khoa.go.kr/oceangrid/koofs/kor/seawf/sea_wf.do',note:'KHOA 실시간 해양 (조위) + 자체 갯바위 좌표 DB.'}},
-  {n:'M03',t:'24시 편의점 + 미끼·얼음 판매처',theme:'편의',desc:'항 인근 24시 편의점과 <em>새벽 영업 낚시점·살아있는 미끼 판매처</em>를 마커로.',why:'P1·P2 모두 미끼점은 HIGH. 새벽 4시 출항 전 살아있는 미끼 살 곳은 항구별로 1~2곳뿐. P3 초보는 김밥·핫바·멀미약 사러 편의점 자주 사용.',p1:'HIGH',p2:'HIGH',p3:'HIGH',api:{name:'카카오로컬 + UGC 검증',cost:'free',costLabel:'무료 · 앱당 30만/일',url:'https://developers.kakao.com/docs/latest/ko/local/dev-guide',note:'Kakao Developers 앱 등록.'}},
-  {n:'M04',t:'주차장·화장실·샤워실 (24시 영업 표시)',theme:'편의',desc:'항별 무료/유료 주차 대수 + 24시 화장실 + 샤워실.',why:'P1·P3 모두 HIGH. 처음 가는 좌대·항만은 주차장·화장실 모름. 가족 출조 시 화장실은 결정 변수 1순위. P2 마니아는 카카오맵으로 충분.',p1:'HIGH',p2:'LOW',p3:'HIGH',api:{name:'카카오로컬 + 지자체 + UGC',cost:'free',costLabel:'무료',url:'https://developers.kakao.com/docs/latest/ko/local/dev-guide',note:'카카오로컬 + 지자체 항만 데이터 + UGC.'}},
-  {n:'M16',t:'24시 식당 (새벽 해장국·국밥집)',theme:'편의',desc:'<em>새벽 4~6시 영업 식당</em>(해장국·국밥) 마커.',why:'P1은 철수하면서 해장국 자주 들름. P3는 가끔 사용. P2 마니아는 카카오맵으로 충분.',p1:'HIGH',p2:'LOW',p3:'MID',api:{name:'카카오로컬 + UGC',cost:'free',costLabel:'무료',url:'https://developers.kakao.com/docs/latest/ko/local/dev-guide',note:'카카오로컬 영업시간 + UGC 검증.'}},
-  {n:'G02',t:'24시 약국 (멀미약·일회용품)',theme:'편의',desc:'야간 영업 약국 마커.',why:'P3 초보는 멀미약 없으면 출조 망함.',p1:'LOW',p2:'LOW',p3:'MID',api:{name:'건강보험심사평가원 약국',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15001699/openapi.do',note:'심평원 의료기관별 상세정보(약국 포함) OpenAPI.'}},
-  {n:'M25',t:'24시 주유소 (야간 이동)',theme:'편의',desc:'항 인근 24시 주유소 + 가격 비교.',why:'실제 활용도 낮음.',p1:'MID',p2:'LOW',p3:'LOW',api:{name:'카카오로컬 + 오피넷',cost:'free',costLabel:'무료',url:'https://www.opinet.co.kr/api/apiInfo.do',note:'카카오로컬 + 오피넷 OpenAPI 안내.'}},
-  {n:'M11',t:'24시 응급의료 + AED 위치',theme:'편의',desc:'항·선착장 AED 비치 위치 + 가까운 24시 응급의료기관 거리.',why:'심정지 4분 골든타임에 AED 1km 이내 결정적. 60대 이상 출조 비중 35%.',p1:'MID',p2:'LOW',p3:'MID',api:{name:'보건복지부 E-Gen + AED',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.e-gen.or.kr/nemc/open_api.do',note:'중앙응급의료센터 OpenAPI 안내.'}},
-  {n:'M23',t:'펜션·민박 (원정 출조용)',theme:'편의',desc:'항 인근 펜션·민박. 출조 시간 기준 이동 시간 자동 계산.',why:'원정 출조 GMV 단독 대비 3.6배.',p1:'MID',p2:'LOW',p3:'MID',api:{name:'한국관광공사 TourAPI 4.0',cost:'mixed',costLabel:'무료 · 1천/일 + 야놀자 제휴 별도',url:'https://api.visitkorea.or.kr/',note:'한국관광공사 TourAPI 4.0 (도메인 변경 — visitkorea).'}},
-  {n:'M24',t:'캠핑·차박 합법 구역',theme:'편의',desc:'항 근접 합법 야영·차박 가능 구역. 화장실·전기 유무 표시.',why:'2박3일 원정 출조에 필요.',p1:'LOW',p2:'LOW',p3:'LOW',api:{name:'한국관광공사 TourAPI 4.0',cost:'free',costLabel:'무료 · 1천/일',url:'https://api.visitkorea.or.kr/',note:'한국관광공사 TourAPI 4.0 별도 가입.'}},
-  {n:'G13',t:'단체 출조 픽업 집결지',theme:'편의',desc:'서울 4명이 강원 출조 시 중간 집결 가능한 휴게소·역 핀.',why:'단체 출조 시 차량 공유 흔함.',p1:'LOW',p2:'MID',p3:'LOW',api:{name:'한국도로공사 휴게소 + 코레일',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15076641/openapi.do',note:'한국도로공사 노선별 휴게시설 OpenAPI.'}},
+  {n:'M18',t:'댐 방류·저수지 수위 (7일 추이)',theme:'민물',desc:'민물 저수지 수위 + 방류 일정. 지도 위 폴리곤에 <em>수위 게이지 + 방류 시작/종료 시각</em> 표시.',why:'대청호·충주호 등 방류 시작되면 붕어 입질이 며칠 죽음. 수위 변동·방류 정보는 민물 출조 가장 중요한 변수 중 하나.',p1:'HIGH',p2:'NA',p3:'LOW',api:{name:'K-water 수문 운영 (v12 수정 ⚠)',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15099110/openapi.do',note:'⚠ v11 환각 수정: K-water 다목적댐·생활용수댐 등 61개소 수문 운영. 농어촌공사 저수지는 15099919 별개 (https://www.data.go.kr/data/15099919/openapi.do).'}},
+  {n:'M01',t:'금어기 어종·지역 자동 음영 표시',theme:'규제',desc:'어종별 금어기와 지역별 어업권 제한을 지도 위에 음영으로. 마커 탭 시 "이 지역 5/15까지 우럭 산란기 → 잡으면 과태료 200만원" 경고.',why:'금어기 어종 포획 시 수산자원관리법 위반 (과태료 100~600만원). 12년차 마니아도 지자체별 규정이 자주 바뀌어서 폴리곤 깔려있으면 안심한다고 답.',p1:'HIGH',p2:'MID',p3:'LOW',api:{tag:'hybrid',name:'수산자원관리법 + NIFS 금어기 (v13 정밀화)',cost:'free',costLabel:'무료 · 법령',url:'https://www.law.go.kr/lsInfoP.do?lsiSeq=105146',note:'⚠ v13 정밀화: <b>법령 PDF — OpenAPI 없음</b>. 어종·지역 별표 데이터를 직접 파싱 + 자체 DB화 필요. NIFS 금어기는 별도 페이지 공시.'}},
+  {n:'M02',t:'낚시 금지·제한 구역 폴리곤',theme:'규제',desc:'양식장·어업권·해양보호구역·군 통제구역을 폴리곤으로 명시.',why:'양식장 인근 낚시는 양식업자와 분쟁 자주 발생. 어업권 구역 출조는 어업법 위반.',p1:'HIGH',p2:'MID',p3:'LOW',api:{tag:'hybrid',name:'해수부 해양보호구역 + 어업권 (v13 정밀화)',cost:'free',costLabel:'무료 · 파일/GIS',url:'https://www.data.go.kr/data/15116724/fileData.do',note:'⚠ v13 정밀화: 해양보호구역 = 공공데이터 15116724 (해수부 파일). 어업권은 vadahub.go.kr 통합 시스템에서 별도 조회 필요. <b>두 데이터 통합·매핑은 자체 작업</b>.'}},
+  {n:'G14',t:'면허·신분증·출입증 필요 여부',theme:'규제',desc:'<em>일부 갯바위·방파제는 출입증·낚시 면허 필요</em>.',why:'현장 출입증 없으면 헛걸음.',p1:'HIGH',p2:'MID',p3:'LOW',api:{tag:'self-collect',name:'지자체 항만 관리 데이터',cost:'free',costLabel:'무료 · 수동 수집',url:'#',note:'⚠ v12 정직 표기: 전국 출입증·낚시 면허 통합 데이터 부재. 지자체·항만청·갯바위 운영주체별 정책 각각 다름. 통합 수집 사실상 불가능 — <b>페인포인트 표시용</b>으로만 활용 권장.'}},
+  {n:'G15',t:'포획량 일일 한도 카운터',theme:'규제',desc:'어종별 1인 일일 한도와 위반 시 처벌 안내.',why:'한도 초과 시 과태료. 자원 보호.',p1:'MID',p2:'MID',p3:'LOW',api:{tag:'hybrid',name:'수산자원관리법 포획량 한도 (v13 정밀화)',cost:'free',costLabel:'무료 · 법령 PDF',url:'https://www.law.go.kr/lsInfoP.do?lsiSeq=105146',note:'⚠ v13 정밀화: <b>법령 PDF — API 없음</b>. 어종별 일일 한도 별표 데이터 자체 파싱 + DB화 필요.'}},
+  {n:'G16',t:'방생 의무 어종·크기 뱃지',theme:'규제',desc:'<em>"23cm 이하 감성돔 방생"</em> 같은 크기 규제를 어종 카드에 뱃지로.',why:'크기 규제를 사용자가 잘 모름. 어종 보호.',p1:'MID',p2:'MID',p3:'LOW',api:{tag:'hybrid',name:'수산자원관리법 시행령 포획금지체장 (v13 정밀화)',cost:'free',costLabel:'무료 · 법령 PDF',url:'https://www.law.go.kr/lsInfoP.do?lsiSeq=267731',note:'⚠ v13 정밀화: <b>시행령 별표 PDF — API 없음</b>. 어종별 최소 크기 별표 자체 파싱 + 어종 카드 매핑 필요.'}},
+  {n:'M10',t:'해경 출입항 통제 실시간 매칭',theme:'환경',desc:'해양경찰청 출입항 통제·풍랑주의보 데이터를 실시간으로 보트 위치와 매칭.',why:'7~8월 풍랑주의보로 입출항 막히면 단체 예약 위약금 발생.',p1:'NA',p2:'HIGH',p3:'MID',api:{name:'해양경찰청 일별출항 통계 (v12 수정 ⚠)',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/data/15089993/openapi.do',note:'⚠ v11 환각 수정: 이 데이터셋은 출항 통계(선박수·톤수·승선원수). 실시간 출입항 통제는 별도 데이터셋 없음 — 해경 직접 협의 필요. 기상특보는 KMA 별개 (apihub.kma.go.kr).'}},
+  {n:'M22',t:'어시장 위치 + 어종 시세',theme:'환경',desc:'지역 어시장 위치 + 어종별 현재 시세. "직접 잡으면 절약" 가치 가시화.',why:'낚시 = 가성비 명분 만들기.',p1:'LOW',p2:'LOW',p3:'MID',api:{name:'KAMIS (농수산물유통공사)',cost:'free',costLabel:'무료',url:'https://www.kamis.or.kr/customer/reference/openapi_list.do?action=detail&boardno=4',note:'⚠ v12 정밀화: KAMIS는 도매·소매 "가격" API. 어시장 위치 데이터 별개(수산물 도매시장 위치는 LOCALDATA 또는 지자체별 별도). 사용시 cert_key·cert_id 발급 필요. 어종 시세는 dailyPriceByCategoryList endpoint 사용.'}},
+  {n:'G18',t:'간조 시 노출 갯바위 진입 가능 시간',theme:'환경',desc:'<em>간조 때만 걸어들어가는 여(餘) 포인트의 진입 가능 시간대 표시.</em>',why:'물때 모르면 진입 불가능하거나 갇히는 사고 발생.',p1:'NA',p2:'MID',p3:'LOW',api:{tag:'hybrid',name:'KHOA 조위 + 자체 지형 매핑',cost:'free',costLabel:'무료',url:'https://www.khoa.go.kr/api/oceangrid/tideObsPreTab/search.do',note:'⚠ v12 정밀화: KHOA 조위 endpoint는 ServiceKey·ObsCode·Date 파라미터 필요. <b>그러나 "갯바위별 진입 가능 시간" 통합 데이터 KHOA에 없음</b> — 갯바위별 임계 조위(예: 만조 +X시간) 자체 매핑 DB 필수.'}},
+  {n:'M03',t:'24시 편의점 + 미끼·얼음 판매처',theme:'편의',desc:'항 인근 24시 편의점과 <em>새벽 영업 낚시점·살아있는 미끼 판매처</em>를 마커로.',why:'P1·P2 모두 미끼점은 HIGH. 새벽 4시 출항 전 살아있는 미끼 살 곳은 항구별로 1~2곳뿐. P3 초보는 김밥·핫바·멀미약 사러 편의점 자주 사용.',p1:'HIGH',p2:'HIGH',p3:'HIGH',api:{tag:'hybrid',name:'카카오로컬 + UGC 검증',cost:'free',costLabel:'무료 · 앱당 30만/일',url:'https://developers.kakao.com/docs/latest/ko/local/dev-guide',note:'Kakao Developers 앱 등록.'}},
+  {n:'M04',t:'주차장·화장실·샤워실 (24시 영업 표시)',theme:'편의',desc:'항별 무료/유료 주차 대수 + 24시 화장실 + 샤워실.',why:'P1·P3 모두 HIGH. 처음 가는 좌대·항만은 주차장·화장실 모름. 가족 출조 시 화장실은 결정 변수 1순위. P2 마니아는 카카오맵으로 충분.',p1:'HIGH',p2:'LOW',p3:'HIGH',api:{tag:'hybrid',name:'카카오로컬 + 지자체 + UGC',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15012896/standard.do',note:'⚠ v12 정밀화: 카카오로컬 외 공공데이터 표준데이터 권장 — 주차장 15012896 (전국주차장정보표준데이터). 공중화장실은 서울 OA-162 등 지자체별. 샤워실 통합 데이터 없음(자체수집).'}},
+  {n:'M16',t:'24시 식당 (새벽 해장국·국밥집)',theme:'편의',desc:'<em>새벽 4~6시 영업 식당</em>(해장국·국밥) 마커.',why:'P1은 철수하면서 해장국 자주 들름. P3는 가끔 사용. P2 마니아는 카카오맵으로 충분.',p1:'HIGH',p2:'LOW',p3:'MID',api:{tag:'hybrid',name:'카카오로컬 + UGC',cost:'free',costLabel:'무료',url:'https://developers.kakao.com/docs/latest/ko/local/dev-guide',note:'카카오로컬 영업시간 + UGC 검증.'}},
+  {n:'G02',t:'24시 약국 (멀미약·일회용품)',theme:'편의',desc:'야간 영업 약국 마커.',why:'P3 초보는 멀미약 없으면 출조 망함.',p1:'LOW',p2:'LOW',p3:'MID',api:{name:'건강보험심사평가원 약국정보 (v12 ✓)',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/en/data/15001673/openapi.do',note:'심평원 의료기관별 상세정보(약국 포함) OpenAPI.'}},
+  {n:'M25',t:'24시 주유소 (야간 이동)',theme:'편의',desc:'항 인근 24시 주유소 + 가격 비교.',why:'실제 활용도 낮음.',p1:'MID',p2:'LOW',p3:'LOW',api:{name:'카카오로컬 + 오피넷',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15150462/openapi.do',note:'⚠ v12 수정: 사용자 지적 opinet.co.kr/api/apiInfo.do는 "service not available". 무료 API는 공공데이터 15150462 (지역별 최저가 TOP20). 전국 평균은 15150932. 오피넷 직접 API는 partnership 키 발급 필요.'}},
+  {n:'M11',t:'24시 응급의료 + AED 위치',theme:'편의',desc:'항·선착장 AED 비치 위치 + 가까운 24시 응급의료기관 거리.',why:'심정지 4분 골든타임에 AED 1km 이내 결정적. 60대 이상 출조 비중 35%.',p1:'MID',p2:'LOW',p3:'MID',api:{name:'국립중앙의료원 AED + E-Gen 응급실 (v13 정밀화)',cost:'free',costLabel:'무료 · 1만/일',url:'https://www.data.go.kr/data/15000652/openapi.do',note:'⚠ v13 정밀화: AED 위치 = 공공데이터 15000652 (endpoint: apis.data.go.kr/B552657/AEDInfoInqireService/getEgytAedManageInfoInqire). 응급실은 E-Gen 별도 API. 두 API 통합 필요.'}},
+  {n:'M23',t:'펜션·민박 (원정 출조용)',theme:'편의',desc:'항 인근 펜션·민박. 출조 시간 기준 이동 시간 자동 계산.',why:'원정 출조 GMV 단독 대비 3.6배.',p1:'MID',p2:'LOW',p3:'MID',api:{name:'한국관광공사 TourAPI 4.0 (v13 정밀화)',cost:'free',costLabel:'무료 · 1천/일',url:'https://api.visitkorea.or.kr/#/useGuide',note:'⚠ v13 정밀화: TourAPI 4.0 endpoint: apis.data.go.kr/B551011/KorService1/searchKeyword1 (또는 KorPetTourService1 등). contentTypeId=32(숙박)으로 펜션·민박 조회. 회원 가입 후 인증키 발급.'}},
+  {n:'M24',t:'공식 등록 캠핑장 (v12 수정 ⚠)',theme:'편의',desc:'항 근접 공식 등록 캠핑장(지자체·국립공원·휴양림). 화장실·전기 등 시설 정보. <b>차박 합법구역 통합 데이터 없음 — 별도 지자체 확인 필요.</b>',why:'2박3일 원정 출조에 필요.',p1:'LOW',p2:'LOW',p3:'LOW',api:{tag:'hybrid',name:'한국관광공사 GoCamping API (v12 수정 ⚠)',cost:'free',costLabel:'무료 · 1천/일',url:'https://www.data.go.kr/data/15101933/openapi.do',note:'⚠ v11 환각 수정: 진짜 데이터는 GoCamping API (공공데이터 15101933), TourAPI 4.0 별개. 차박 합법 구역은 통합 데이터 부재 — 지자체별 노지캠핑 가능 구역 직접 수집 필요(자체수집필요).'}},
+  {n:'G13',t:'단체 출조 픽업 집결지',theme:'편의',desc:'서울 4명이 강원 출조 시 중간 집결 가능한 휴게소·역 핀.',why:'단체 출조 시 차량 공유 흔함.',p1:'LOW',p2:'MID',p3:'LOW',api:{name:'한국도로공사 노선별 휴게시설 (v12 수정 ⚠)',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15076641/openapi.do',note:'⚠ v11 환각 수정: 휴게소만. 코레일 역 데이터는 KRIC https://data.kric.go.kr/ 별도.'}},
   {n:'M41',t:'와이파이·전기차 충전소',theme:'편의',desc:'항 인근 와이파이 + 전기차 충전소.',why:'전기차 출조 증가 추세. 영향 사용자 5% 미만이지만 장기 대비.',p1:'LOW',p2:'LOW',p3:'LOW',api:{name:'카카오로컬 + 환경부 충전소',cost:'free',costLabel:'무료',url:'https://www.data.go.kr/data/15076352/openapi.do',note:'한국환경공단 전기차 충전소 OpenAPI.'}},
-  {n:'G04',t:'멀미 난이도 지표 (초보 적합도 1~5)',theme:'보트',desc:'<em>파고 + 항해시간 + 배 크기</em>를 자동 계산해서 "초보 적합도 ★★★" 점수를 보트 마커에 표시.',why:'가족·초보 출조의 최대 걱정. 어린이가 멀미하면 다시 안 옴.',p1:'MID',p2:'LOW',p3:'HIGH',api:{name:'KMA 파고 + 자체 보트 톤수 DB + 항해시간',cost:'free',costLabel:'무료 · 조합 계산',url:'#',note:'기상청 파고 + 선사 등록 정보.'}},
-  {n:'G12',t:'가족·아동 친화 라벨 (보트 마커 메타)',theme:'보트',desc:'<em>"초등생 가능" "여성 화장실 있음" "안전 좌대"</em> 같은 태그를 보트·좌대 마커에 표시.',why:'가족 출조 결정 시 핵심 변수.',p1:'MID',p2:'LOW',p3:'HIGH',api:{name:'선사 등록 + UGC 검증',cost:'free',costLabel:'무료',url:'#',note:'선장 어드민 자진 등록 + UGC 검증.'}},
-  {n:'G11',t:'동승자 모집 핀 (자리 1~2석 매칭)',theme:'보트',desc:'4인 보트에 자리 1개 남았을 때 마커에서 바로 "동승 구함" 표시.',why:'운영자 자리 채우기 + 사용자 동행 구하기 양쪽 니즈.',p1:'LOW',p2:'MID',p3:'MID',api:{name:'자체 게시판 DB',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'자체 백엔드. 신원 검증 별도.'}},
-  {n:'M33',t:'내 쿠폰 사용 가능 보트 ★ 표시',theme:'보트',desc:'사용자 보유 쿠폰을 사용 가능한 보트에만 지도 위 ★ + 할인 금액 미리보기.',why:'발급된 쿠폰의 60%가 사용 안 되고 만료. P3 초보는 가격 민감.',p1:'MID',p2:'LOW',p3:'HIGH',api:{name:'자체 쿠폰 DB + 프로모션 엔진',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'백엔드 자체 구현.'}},
-  {n:'M26',t:'자리별 사이즈 분포 히트맵 (UGC 누적)',theme:'UGC',desc:'자리별 최근 N일 평균 어획 사이즈 히트맵.',why:'마니아는 자리별 마릿수+사이즈 가장 중시. 표본 편향 우려 — 컷오프 필터 필요.',p1:'MID',p2:'MID',p3:'LOW',api:{name:'자체 UGC DB',cost:'free',costLabel:'무료',url:'#',note:'자체 백엔드 + EXIF GPS 자동 매칭.'}},
-  {n:'M27',t:'어종별 활성도 지수 (자체 ML 점수)',theme:'UGC',desc:'기상·조류·달·UGC 데이터 학습 기반 <em>어종별 일별 1~10 활성도 점수</em>.',why:'22가지 변수를 1점수로 압축. UGC 누적될수록 정확도 ↑.',p1:'MID',p2:'MID',p3:'MID',api:{name:'자체 ML (LightGBM / XGBoost)',cost:'free',costLabel:'무료 · 자체 학습',url:'https://lightgbm.readthedocs.io/en/stable/',note:'기상·해양·UGC 데이터로 학습. 일 1회 배치.'}},
-  {n:'G17',t:'부유물·기름띠 사용자 제보 핀',theme:'UGC',desc:'출항 직전 항구 기름 유출·쓰레기섬 유저 신고 핀.',why:'기름띠·쓰레기는 출항 자체를 망침.',p1:'LOW',p2:'LOW',p3:'MID',api:{name:'UGC 신고 + 사진',cost:'free',costLabel:'무료',url:'#',note:'자체 신고 시스템.'}},
+  {n:'G04',t:'멀미 난이도 지표 (초보 적합도 1~5)',theme:'보트',desc:'<em>파고 + 항해시간 + 배 크기</em>를 자동 계산해서 "초보 적합도 ★★★" 점수를 보트 마커에 표시.',why:'가족·초보 출조의 최대 걱정. 어린이가 멀미하면 다시 안 옴.',p1:'MID',p2:'LOW',p3:'HIGH',api:{tag:'hybrid',name:'KMA 파고 + 자체 보트 톤수 DB + 항해시간',cost:'free',costLabel:'무료 · 조합 계산',url:'#',note:'기상청 파고 + 선사 등록 정보.'}},
+  {n:'G12',t:'가족·아동 친화 라벨 (보트 마커 메타)',theme:'보트',desc:'<em>"초등생 가능" "여성 화장실 있음" "안전 좌대"</em> 같은 태그를 보트·좌대 마커에 표시.',why:'가족 출조 결정 시 핵심 변수.',p1:'MID',p2:'LOW',p3:'HIGH',api:{tag:'hybrid',name:'선사 등록 + UGC 검증',cost:'free',costLabel:'무료',url:'#',note:'선장 어드민 자진 등록 + UGC 검증.'}},
+  {n:'G11',t:'동승자 모집 핀 (자리 1~2석 매칭)',theme:'보트',desc:'4인 보트에 자리 1개 남았을 때 마커에서 바로 "동승 구함" 표시.',why:'운영자 자리 채우기 + 사용자 동행 구하기 양쪽 니즈.',p1:'LOW',p2:'MID',p3:'MID',api:{tag:'self-dev',name:'자체 게시판 DB',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'자체 백엔드. 신원 검증 별도.'}},
+  {n:'M33',t:'내 쿠폰 사용 가능 보트 ★ 표시',theme:'보트',desc:'사용자 보유 쿠폰을 사용 가능한 보트에만 지도 위 ★ + 할인 금액 미리보기.',why:'발급된 쿠폰의 60%가 사용 안 되고 만료. P3 초보는 가격 민감.',p1:'MID',p2:'LOW',p3:'HIGH',api:{tag:'self-dev',name:'자체 쿠폰 DB + 프로모션 엔진',cost:'free',costLabel:'무료 · 자체 시스템',url:'#',note:'백엔드 자체 구현.'}},
+  {n:'M26',t:'자리별 사이즈 분포 히트맵 (UGC 누적)',theme:'UGC',desc:'자리별 최근 N일 평균 어획 사이즈 히트맵.',why:'마니아는 자리별 마릿수+사이즈 가장 중시. 표본 편향 우려 — 컷오프 필터 필요.',p1:'MID',p2:'MID',p3:'LOW',api:{tag:'self-collect',name:'자체 UGC DB',cost:'free',costLabel:'무료',url:'#',note:'자체 백엔드 + EXIF GPS 자동 매칭.'}},
+  {n:'M27',t:'어종별 활성도 지수 (자체 ML 점수)',theme:'UGC',desc:'기상·조류·달·UGC 데이터 학습 기반 <em>어종별 일별 1~10 활성도 점수</em>.',why:'22가지 변수를 1점수로 압축. UGC 누적될수록 정확도 ↑.',p1:'MID',p2:'MID',p3:'MID',api:{tag:'self-dev',name:'자체 ML (LightGBM / XGBoost)',cost:'free',costLabel:'무료 · 자체 학습',url:'https://lightgbm.readthedocs.io/en/stable/',note:'기상·해양·UGC 데이터로 학습. 일 1회 배치.'}},
+  {n:'G17',t:'부유물·기름띠 사용자 제보 핀',theme:'UGC',desc:'출항 직전 항구 기름 유출·쓰레기섬 유저 신고 핀.',why:'기름띠·쓰레기는 출항 자체를 망침.',p1:'LOW',p2:'LOW',p3:'MID',api:{tag:'self-collect',name:'UGC 신고 + 사진',cost:'free',costLabel:'무료',url:'#',note:'자체 신고 시스템.'}},
 ];
 
 // ━━ Firebase init ━━
@@ -382,7 +449,11 @@ function renderItem(f){
             <div class="item-src-l">데이터 소스</div>
             <span class="item-cost ${f.api.cost==='paid'?'paid':(f.api.cost==='mixed'?'mixed':'')}">${f.api.cost==='free'?'FREE':(f.api.cost==='paid'?'PAID':'MIXED')}</span>
             <span class="item-cost-detail">${f.api.costLabel}</span><br>
-            <a class="item-api-link" href="${f.api.url}" target="_blank">${f.api.name}</a>
+            ${f.api.tag === 'self-dev' ? `<span class="src-tag src-self-dev">자체개발필요</span> <span class="item-api-name-static">${f.api.name}</span>` : ''}
+            ${f.api.tag === 'self-collect' ? `<span class="src-tag src-self-collect">자체수집필요</span> <span class="item-api-name-static">${f.api.name}</span>` : ''}
+            ${f.api.tag === 'hybrid' ? `<span class="src-tag src-hybrid">혼합(외부+자체)</span> <a class="item-api-link" href="${f.api.url}" target="_blank">${f.api.name}</a>` : ''}
+            ${!f.api.tag ? `<a class="item-api-link" href="${f.api.url}" target="_blank">${f.api.name}</a>` : ''}
+            ${(f.api.tag === 'self-dev' || f.api.tag === 'self-collect') && f.api.url && f.api.url !== '#' ? `<div class="item-api-aux">참고 라이브러리: <a href="${f.api.url}" target="_blank">${f.api.url.replace(/https?:\/\//,'').slice(0,50)}</a></div>` : ''}
             <div class="item-src-note">${f.api.note}</div>
           </div>
           <div class="dec">
